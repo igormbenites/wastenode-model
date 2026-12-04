@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the article below."
+type: software
+title: "WasteNODE model: a configuration-based mass-flow framework for modelling coexisting recovery systems in municipal solid waste management"
+abstract: >-
+  A configuration-based, mass-conserving modelling framework that represents
+  each recovery arrangement of a municipal solid waste system, from the
+  autonomous waste picker to the formal enterprise, as a configuration defined
+  by its attributes, and computes technical, economic, social, and
+  environmental outcomes from one shared material-flow ledger. Reference
+  implementation, São Carlos validation case, and reproduction scripts of the
+  accompanying article.
+authors:
+  - family-names: Benites
+    given-names: Igor Matheus
+    email: imbenites@usp.br
+    orcid: "https://orcid.org/0000-0003-2615-5679"
+    affiliation: "University of São Paulo; Technical University of Denmark"
+  - family-names: Goulart Coelho
+    given-names: Lineker Max
+    orcid: "https://orcid.org/0000-0002-1770-8174"
+    affiliation: "Technical University of Denmark"
+  - family-names: Rodrigues Costa de Castro
+    given-names: Ana Maria
+    orcid: "https://orcid.org/0000-0002-3625-1499"
+    affiliation: "University of São Paulo; University of Victoria"
+  - family-names: Corrêa
+    given-names: Nivaldo Aparecido
+    orcid: "https://orcid.org/0000-0002-2212-777X"
+    affiliation: "University of São Paulo"
+  - family-names: Schalch
+    given-names: Valdir
+    orcid: "https://orcid.org/0000-0001-8699-7224"
+    affiliation: "University of São Paulo"
+version: 1.0.0
+date-released: 2026-12-04
+license: Apache-2.0
+repository-code: "https://github.com/igormbenites/wastenode-model"
+keywords:
+  - municipal solid waste
+  - waste pickers
+  - material flow analysis
+  - recycling
+  - inclusive recycling
+  - mass balance
+  - greenhouse-gas attribution
+preferred-citation:
+  type: article
+  title: "Modelling coexisting recovery systems in municipal solid waste management: a configuration-based mass-flow framework"
+  authors:
+    - family-names: Benites
+      given-names: Igor Matheus
+    - family-names: Goulart Coelho
+      given-names: Lineker Max
+    - family-names: Rodrigues Costa de Castro
+      given-names: Ana Maria
+    - family-names: Corrêa
+      given-names: Nivaldo Aparecido
+    - family-names: Schalch
+      given-names: Valdir
+  journal: "Resources, Conservation and Recycling"
+  status: submitted
+  year: 2026

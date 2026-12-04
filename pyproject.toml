@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wastenode-model"
+version = "1.0.0"
+description = "A configuration-based, mass-conserving framework for modelling coexisting recovery systems in municipal solid waste management"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = [
+    "municipal solid waste",
+    "waste pickers",
+    "material flow analysis",
+    "recycling",
+    "inclusive recycling",
+    "mass balance",
+]
+authors = [
+    { name = "Igor Matheus Benites", email = "imbenites@usp.br" },
+    { name = "Lineker Max Goulart Coelho" },
+    { name = "Ana Maria Rodrigues Costa de Castro" },
+    { name = "Nivaldo Aparecido Corrêa" },
+    { name = "Valdir Schalch" },
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "pydantic>=2.0",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.urls]
+Repository = "https://github.com/igormbenites/wastenode-model"
+Documentation = "https://github.com/igormbenites/wastenode-model/blob/main/docs/Complete_Model_Formulation.pdf"
+Issues = "https://github.com/igormbenites/wastenode-model/issues"
+
+[tool.setuptools]
+packages = ["engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

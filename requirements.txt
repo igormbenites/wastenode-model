@@ -1,0 +1,10 @@
+# Runtime and test dependencies for the model engine and the
+# reproducibility scripts. Install with:
+#
+#     pip install -r requirements.txt
+#
+pydantic==2.13.4
+pandas==3.0.3
+
+# Testing
+pytest==9.0.3

@@ -1,0 +1,272 @@
+{
+  "name": "São Carlos, Case 2: selective-collection subsystem (validation)",
+  "description": "Validation case for the COOPERVIDA stream in isolation, calibrated to reproduce the observed 328.5 t sold from 1,064.8 t collected (30.9%, Tabela 4 of P01 - Diagnóstico PMCS-SC, VITA Engenharia). A direct-tonnage source (M_fixed_tpy = 1,064.8 t/yr, the recorded 2024 intake) emits the §6.2 Quadro 8 inbound composition, and COOPERVIDA receives all of it in delivery mode. The 11.93% in-plant discard and 1.19% WEEE of Quadro 8 are not declared as a separate material, because the engine registry is fixed; the source composition is therefore the nine marketable materials renormalised over 86.89%, and the recovery rates are effective rates that absorb the discard share. The Quadro 9 ordering is preserved and the levels are solved so that sold mass reaches 328.5 t. The same recovery-rate set is carried to Case 1, so the two cases stay consistent. Discard to landfill reproduces about 736.3 t (= 1,064.8 - 328.5), combining the 2% transport loss and the sorting reject. Prices are reference values from examples/recycling_prices_brazil.json (ICS Anuário da Reciclagem 2024; Recicla Sampa SP 2023-2024), converted from R$/kg to R$/t, with the cooperative channel taking range maxima and São Paulo sorted quotes (PET 2000, white paper 700, white LDPE 1700); PS is proxied by the national plastics average (1340). These are reference prices, not São Carlos-observed quotes (P01 carries no price table). Contract revenue uses the observed service contract (R$ 99,071 per month). All economics are monthly.",
+  "global_params": {
+    "min_wage_monthly": 1518,
+    "fair_price_floors": {}
+  },
+  "nodes": [
+    {
+      "id": "src_coop_in",
+      "type": "sourceNode",
+      "position": {
+        "x": 60,
+        "y": 300
+      },
+      "data": {
+        "label": "COOPERVIDA, material received (§6.2, 2024 = 1,064.8 t)",
+        "nodeType": "source",
+        "use_fixed_tonnage": true,
+        "M_fixed_tpy": 1064.8,
+        "P": 0,
+        "g_pc": 0,
+        "D": 365,
+        "c_cont": 0.0,
+        "eta_cov": 1.0,
+        "eta_col": 1.0,
+        "f": {
+          "Cardboard": 0.381976,
+          "Steel": 0.207274,
+          "Glass_Clear": 0.155139,
+          "LDPE": 0.085741,
+          "Other_Plastics": 0.0778,
+          "Paper": 0.050063,
+          "PET": 0.031304,
+          "PS": 0.005409,
+          "Aluminium": 0.005294
+        }
+      }
+    },
+    {
+      "id": "cfg_coopervida_c2",
+      "type": "configNode",
+      "position": {
+        "x": 430,
+        "y": 300
+      },
+      "data": {
+        "label": "COOPERVIDA, subsystem (delivery per §6.2)",
+        "nodeType": "config",
+        "org_form": "OC",
+        "facility_type": "shed",
+        "capability_level": "L1",
+        "src_capture": false,
+        "fml_delivery": true,
+        "com_trade": false,
+        "collection_mode": "delivery",
+        "labour_arrangement": "cooperative",
+        "fair_price_eligible": false,
+        "priority": 2,
+        "N_cap": 30,
+        "q_k": 0,
+        "D_k": 300,
+        "transport_loss_fraction": 0.02,
+        "selectivity": {},
+        "delivery_shares": {
+          "src_coop_in": 1.0
+        },
+        "recovery_rates": {
+          "Cardboard": 0.4248,
+          "Steel": 0.3628,
+          "Glass_Clear": 0.0708,
+          "LDPE": 0.1327,
+          "Other_Plastics": 0.2212,
+          "Paper": 0.3982,
+          "PET": 0.4425,
+          "PS": 0.0885,
+          "Aluminium": 0.6637
+        },
+        "reject_destinations": {
+          "controlled_landfill": 1.0
+        },
+        "unsold_destinations": {
+          "controlled_landfill": 1.0
+        },
+        "reject_allocations": {
+          "disp_aterro_c2": 1.0
+        },
+        "unsold_allocations": {
+          "disp_aterro_c2": 1.0
+        },
+        "facility_capacity": 1550,
+        "tau_transfer": 1.0,
+        "buyer_allocations": {
+          "buy_globalpet_c2": {
+            "buyer_class": "industry_direct",
+            "material_shares": {
+              "PET": 1.0
+            },
+            "prices_obs": {
+              "PET": 2000
+            }
+          },
+          "buy_intermediarios_c2": {
+            "buyer_class": "middleman",
+            "material_shares": {
+              "Cardboard": 1.0,
+              "Paper": 1.0,
+              "LDPE": 1.0,
+              "Other_Plastics": 1.0,
+              "PS": 1.0,
+              "Glass_Clear": 1.0
+            },
+            "prices_obs": {
+              "Cardboard": 650,
+              "Paper": 700,
+              "LDPE": 1700,
+              "Other_Plastics": 1340,
+              "PS": 1340,
+              "Glass_Clear": 650
+            }
+          },
+          "buy_metais_c2": {
+            "buyer_class": "scrap_yard",
+            "material_shares": {
+              "Aluminium": 1.0,
+              "Steel": 1.0
+            },
+            "prices_obs": {
+              "Aluminium": 4720,
+              "Steel": 870
+            }
+          }
+        },
+        "trade_buyer_allocations": {},
+        "R_contract": 99071,
+        "R_other": 0,
+        "C_labour": 16800,
+        "C_maintenance": 1000,
+        "C_equipment": 500,
+        "C_transport": 10000,
+        "C_other_op": 0,
+        "C_buy": 0,
+        "payment_rule": "equal_share",
+        "pes_lambda_tonne": 0,
+        "pes_lambda_worker": 0,
+        "pes_lambda_fixed": 0,
+        "pes_lambda_ghg": 0,
+        "pes_cap": 1000000000,
+        "has_mechanised_baseline": false,
+        "ef_transport_override": null,
+        "ef_sorting_override": null,
+        "ef_processing_override": null,
+        "roles": [
+          {
+            "id": "r1",
+            "name": "COOPERVIDA members",
+            "headcount": 30,
+            "labour_status": "cooperative",
+            "weight": 1.0,
+            "zeta": 0.0,
+            "salary_monthly": 0,
+            "bonus_monthly": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "buy_globalpet_c2",
+      "type": "buyerNode",
+      "position": {
+        "x": 850,
+        "y": 120
+      },
+      "data": {
+        "label": "Global PET (recycler, invoiced)",
+        "nodeType": "buyer",
+        "buyer_class": "industry_direct"
+      }
+    },
+    {
+      "id": "buy_intermediarios_c2",
+      "type": "buyerNode",
+      "position": {
+        "x": 850,
+        "y": 270
+      },
+      "data": {
+        "label": "Middlemen (paper/cardboard/plastics)",
+        "nodeType": "buyer",
+        "buyer_class": "middleman"
+      }
+    },
+    {
+      "id": "buy_metais_c2",
+      "type": "buyerNode",
+      "position": {
+        "x": 850,
+        "y": 420
+      },
+      "data": {
+        "label": "Metals / scrap (Al, steel)",
+        "nodeType": "buyer",
+        "buyer_class": "scrap_yard"
+      }
+    },
+    {
+      "id": "disp_aterro_c2",
+      "type": "disposalNode",
+      "position": {
+        "x": 430,
+        "y": 580
+      },
+      "data": {
+        "label": "São Carlos sanitary landfill (SCA/Solvi, with biogas)",
+        "nodeType": "disposal",
+        "disposal_type": "controlled_landfill"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "c2e1",
+      "source": "src_coop_in",
+      "target": "cfg_coopervida_c2",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "c2e2",
+      "source": "cfg_coopervida_c2",
+      "target": "buy_globalpet_c2",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "c2e3",
+      "source": "cfg_coopervida_c2",
+      "target": "buy_intermediarios_c2",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "c2e4",
+      "source": "cfg_coopervida_c2",
+      "target": "buy_metais_c2",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "c2e5",
+      "source": "cfg_coopervida_c2",
+      "target": "disp_aterro_c2",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    }
+  ]
+}

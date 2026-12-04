@@ -1,0 +1,43 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run the test suite
+        run: python -m pytest -q
+
+      - name: Run the controlled verification case
+        run: python examples/verify_controlled_case.py
+
+      - name: Reproduce the São Carlos baseline
+        run: python examples/run_scenario.py examples/sao_carlos_case1_municipal_msw.json
+
+      - name: Install the package and import it from outside the clone
+        run: |
+          pip install .
+          cd "$RUNNER_TEMP"
+          python -c "from engine.orchestrator import run_simulation; import engine; print(engine.__file__)"

@@ -1,0 +1,26 @@
+material,pt_br_name,price_min_rs_kg,price_max_rs_kg,year,coverage,source_id,note
+PET (clear/blue/green),PET garrafa,1.25,2.00,2023,Sao Paulo (SP) cooperatives,3,
+PET (consumer buy-back),PET premium,4.20,4.20,2024,Sao Paulo (SP) - Green Mining,4,Buy-back price paid to citizens above the cooperative price
+HDPE,PEAD,2.00,2.00,2023,Sao Paulo (SP) cooperatives,3,
+LDPE / film,PEBD (sacolas),1.00,1.70,2023,Sao Paulo (SP) cooperatives,3,White ~1.70 coloured ~1.00
+PP,PP (branco/colorido),0.90,1.90,2023,Sao Paulo (SP) cooperatives,3,White ~1.90 coloured ~0.90
+PVC,PVC,,,,,2,No consolidated quote - included in plastics (R$1.34) - see IPR-CEMPRE
+PS,Poliestireno,,,,,2,No consolidated quote - see IPR-CEMPRE
+Other_Plastics,Plastico (media),1.34,1.34,2023,National,1,National average for the plastics category
+Aluminium,Aluminio (latinha),4.72,4.72,2023,National,1,
+Steel,Aco / sucata ferrosa,0.87,0.87,2023,National,1,Reported within the other-metals category
+Copper,Cobre,25.00,38.00,2024,Reference: Belo Horizonte survey via Recicla Sampa,5,Highest-value recyclable - very volatile
+Cardboard,Papelao,0.65,0.65,2024,Sao Paulo (SP),4,
+Paper,Papel branco,0.70,0.70,2024,Sao Paulo (SP),4,
+Paper (average),Papeis (media),0.36,0.36,2023,National,1,National average for the paper category
+Newspaper,Jornal/revista,,,,,2,No recent national quote - see IPR-CEMPRE
+Glass_Clear,Vidro incolor,0.65,0.65,2024,Sao Paulo (SP),4,
+Glass_Coloured (amber),Vidro ambar,0.65,0.65,2024,Sao Paulo (SP),4,
+Glass_Coloured (green),Vidro verde,0.30,0.30,2024,Sao Paulo (SP),4,
+Glass (average),Vidros (media),0.22,0.22,2023,National,1,National average for the glass category
+Other_Metals,Sucatas nao ferrosas (media),0.87,0.87,2023,National,1,
+Others,Outros materiais,0.15,0.15,2023,National,1,
+Organic_Food,Organico alimentar,,,,,,Not traded by kg - composting
+Garden_Waste,Residuo de jardim,,,,,,Not traded by kg - composting/energy
+Textiles,Texteis,,,,,,Nascent market - no consolidated quote
+Wood,Madeira,,,,,,Not traded in the recyclables chain

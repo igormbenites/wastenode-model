@@ -1,0 +1,289 @@
+{
+  "name": "Controlled verification case (synthetic)",
+  "description": "Synthetic, fully hand-checkable case used to verify the WasteNODE formulation: every engine output is reproduced by a closed-form calculation in tests/test_controlled_case.py (and examples/verify_controlled_case.py prints the engine-vs-analytic table). Round numbers throughout. One source (10,000 t/yr fixed tonnage, 10% contamination; Organic 50%, Paper 30%, PET 19%, Aluminium 1% of the recoverable stream; coverage 0.9, collection efficiency 0.8). Four configurations exercise every mechanism: (A) 'Pickers A' - tier-1 source capture with value-ordered selectivity {Aluminium 4, PET 1} and default 0, capability 200 t, explicit L0 recovery rates, fair-price floor on PET (1,000 observed lifted to the 1,250 floor), direct-sale income, open-burning counterfactual (Channel 5, Channel 1 disabled); (B) 'Pickers B' - second tier-1 actor demanding only Aluminium (capability 40 t), forcing the within-tier proportional split of the 90 t available (200 t of joint tier-1 Aluminium demand -> A gets 72, B gets 18) and exercising the L0 pass-through default (no explicit recovery rates); (C) 'Cooperative' - tier-2 source capture with selectivity {Paper 3} and selectivity_default 1 (preferred-plus-rest), capability 600 t, finds the Aluminium pool exhausted by tier 1 (captures 0), 2% transport loss, L1 recovery with rho=0 default for unlisted Organic, 90% of recovered Paper sold externally (10% unsold to landfill), all recovered PET sold through an internal trade to the desk at 900 R$/t, declared transport differential (-0.002) and mechanised sorting baseline with differential (-0.004); (D) 'Trade desk' - trade-mode L0 pass-through that receives the cooperative's 78.4 t of PET and resells at 1,200 R$/t, demonstrating the trade margin, procurement cost, and the sold-mass attribution basis (the PET substitution credit appears once, on the desk, never on the cooperative). Closure is exact: 9,000 t of recoverable generation = 837 outside coverage + 1,506.6 collection loss + 6,026.4 formal collection + 330.7 sold + 274.6 rejects + 14.7 unsold + 10 transport loss.",
+  "global_params": {
+    "min_wage_monthly": 1518,
+    "fair_price_floors": { "PET": 1250 }
+  },
+  "nodes": [
+    {
+      "id": "src_test",
+      "type": "sourceNode",
+      "position": { "x": 60, "y": 320 },
+      "data": {
+        "label": "Synthetic source (10,000 t/yr fixed)",
+        "nodeType": "source",
+        "use_fixed_tonnage": true,
+        "M_fixed_tpy": 10000,
+        "P": 0,
+        "g_pc": 0,
+        "D": 365,
+        "c_cont": 0.10,
+        "eta_cov": 0.9,
+        "eta_col": 0.8,
+        "f": {
+          "Organic_Food": 0.50,
+          "Paper": 0.30,
+          "PET": 0.19,
+          "Aluminium": 0.01
+        }
+      }
+    },
+    {
+      "id": "cfg_pickers_a",
+      "type": "configNode",
+      "position": { "x": 430, "y": 40 },
+      "data": {
+        "label": "Pickers A (tier 1, value-ordered)",
+        "nodeType": "config",
+        "org_form": "OA",
+        "facility_type": "none_public",
+        "capability_level": "L0",
+        "collection_mode": "source_capture",
+        "labour_arrangement": "informal",
+        "fair_price_eligible": true,
+        "priority": 1,
+        "N_cap": 10,
+        "q_k": 0.08,
+        "D_k": 250,
+        "transport_loss_fraction": 0.0,
+        "selectivity": { "Aluminium": 4, "PET": 1 },
+        "selectivity_default": 0,
+        "delivery_shares": {},
+        "recovery_rates": { "Aluminium": 1.0, "PET": 0.75 },
+        "reject_destinations": { "controlled_landfill": 1.0 },
+        "unsold_destinations": { "controlled_landfill": 1.0 },
+        "reject_allocations": { "disp_landfill": 1.0 },
+        "unsold_allocations": { "disp_landfill": 1.0 },
+        "facility_capacity": 1000000000,
+        "tau_transfer": 1.0,
+        "buyer_allocations": {
+          "buy_scrap": {
+            "buyer_class": "scrap_yard",
+            "material_shares": { "Aluminium": 1.0, "PET": 1.0 },
+            "prices_obs": { "Aluminium": 5000, "PET": 1000 }
+          }
+        },
+        "trade_buyer_allocations": {},
+        "R_contract": 0, "R_other": 0,
+        "C_labour": 0, "C_maintenance": 0, "C_equipment": 0,
+        "C_transport": 0, "C_other_op": 0, "C_buy": 0,
+        "payment_rule": "direct_sale",
+        "pes_lambda_tonne": 0, "pes_lambda_worker": 0,
+        "pes_lambda_fixed": 0, "pes_lambda_ghg": 0, "pes_cap": 1000000000,
+        "has_mechanised_baseline": false,
+        "has_open_burning_baseline": true,
+        "ef_transport_override": null,
+        "ef_sorting_override": null,
+        "ef_processing_override": null,
+        "roles": [
+          { "id": "r1", "name": "Pickers A", "headcount": 10,
+            "labour_status": "informal", "weight": 1.0, "zeta": 0.0,
+            "salary_monthly": 0, "bonus_monthly": 0 }
+        ]
+      }
+    },
+    {
+      "id": "cfg_pickers_b",
+      "type": "configNode",
+      "position": { "x": 430, "y": 280 },
+      "data": {
+        "label": "Pickers B (tier 1, aluminium only)",
+        "nodeType": "config",
+        "org_form": "OA",
+        "facility_type": "none_public",
+        "capability_level": "L0",
+        "collection_mode": "source_capture",
+        "labour_arrangement": "informal",
+        "fair_price_eligible": false,
+        "priority": 1,
+        "N_cap": 2,
+        "q_k": 0.08,
+        "D_k": 250,
+        "transport_loss_fraction": 0.0,
+        "selectivity": { "Aluminium": 1 },
+        "selectivity_default": 0,
+        "delivery_shares": {},
+        "recovery_rates": {},
+        "reject_destinations": { "controlled_landfill": 1.0 },
+        "unsold_destinations": { "controlled_landfill": 1.0 },
+        "reject_allocations": { "disp_landfill": 1.0 },
+        "unsold_allocations": { "disp_landfill": 1.0 },
+        "facility_capacity": 1000000000,
+        "tau_transfer": 1.0,
+        "buyer_allocations": {
+          "buy_scrap": {
+            "buyer_class": "scrap_yard",
+            "material_shares": { "Aluminium": 1.0 },
+            "prices_obs": { "Aluminium": 5000 }
+          }
+        },
+        "trade_buyer_allocations": {},
+        "R_contract": 0, "R_other": 0,
+        "C_labour": 0, "C_maintenance": 0, "C_equipment": 0,
+        "C_transport": 0, "C_other_op": 0, "C_buy": 0,
+        "payment_rule": "direct_sale",
+        "pes_lambda_tonne": 0, "pes_lambda_worker": 0,
+        "pes_lambda_fixed": 0, "pes_lambda_ghg": 0, "pes_cap": 1000000000,
+        "has_mechanised_baseline": false,
+        "has_open_burning_baseline": false,
+        "ef_transport_override": null,
+        "ef_sorting_override": null,
+        "ef_processing_override": null,
+        "roles": [
+          { "id": "r1", "name": "Pickers B", "headcount": 2,
+            "labour_status": "informal", "weight": 1.0, "zeta": 0.0,
+            "salary_monthly": 0, "bonus_monthly": 0 }
+        ]
+      }
+    },
+    {
+      "id": "cfg_coop",
+      "type": "configNode",
+      "position": { "x": 430, "y": 540 },
+      "data": {
+        "label": "Cooperative (tier 2, preferred-plus-rest)",
+        "nodeType": "config",
+        "org_form": "OC",
+        "facility_type": "shed",
+        "capability_level": "L1",
+        "collection_mode": "source_capture",
+        "labour_arrangement": "cooperative",
+        "fair_price_eligible": false,
+        "priority": 2,
+        "N_cap": 20,
+        "q_k": 0.12,
+        "D_k": 250,
+        "transport_loss_fraction": 0.02,
+        "selectivity": { "Paper": 3 },
+        "selectivity_default": 1.0,
+        "delivery_shares": {},
+        "recovery_rates": { "Paper": 0.5, "PET": 0.8 },
+        "reject_destinations": { "controlled_landfill": 1.0 },
+        "unsold_destinations": { "controlled_landfill": 1.0 },
+        "reject_allocations": { "disp_landfill": 1.0 },
+        "unsold_allocations": { "disp_landfill": 1.0 },
+        "facility_capacity": 1000000000,
+        "tau_transfer": 1.0,
+        "buyer_allocations": {
+          "buy_mill": {
+            "buyer_class": "middleman",
+            "material_shares": { "Paper": 0.9 },
+            "prices_obs": { "Paper": 400 }
+          }
+        },
+        "trade_buyer_allocations": {
+          "cfg_desk": {
+            "material_shares": { "PET": 1.0 },
+            "prices_obs": { "PET": 900 }
+          }
+        },
+        "R_contract": 2000, "R_other": 0,
+        "C_labour": 0, "C_maintenance": 0, "C_equipment": 0,
+        "C_transport": 500, "C_other_op": 0, "C_buy": 0,
+        "payment_rule": "equal_share",
+        "pes_lambda_tonne": 0, "pes_lambda_worker": 0,
+        "pes_lambda_fixed": 0, "pes_lambda_ghg": 0, "pes_cap": 1000000000,
+        "has_mechanised_baseline": true,
+        "has_open_burning_baseline": false,
+        "ef_transport_override": null,
+        "ef_sorting_override": null,
+        "ef_processing_override": null,
+        "ef_transport_diff": -0.002,
+        "ef_sorting_diff": -0.004,
+        "roles": [
+          { "id": "r1", "name": "Cooperative members", "headcount": 20,
+            "labour_status": "cooperative", "weight": 1.0, "zeta": 0.0,
+            "salary_monthly": 0, "bonus_monthly": 0 }
+        ]
+      }
+    },
+    {
+      "id": "cfg_desk",
+      "type": "configNode",
+      "position": { "x": 700, "y": 540 },
+      "data": {
+        "label": "Trade desk (L0 pass-through)",
+        "nodeType": "config",
+        "org_form": "OC",
+        "facility_type": "receiving_yard",
+        "capability_level": "L0",
+        "collection_mode": "trade",
+        "labour_arrangement": "cooperative",
+        "fair_price_eligible": false,
+        "priority": 3,
+        "N_cap": 0,
+        "q_k": 0,
+        "D_k": 300,
+        "transport_loss_fraction": 0.0,
+        "selectivity": {},
+        "selectivity_default": 0,
+        "delivery_shares": {},
+        "recovery_rates": {},
+        "reject_destinations": { "controlled_landfill": 1.0 },
+        "unsold_destinations": { "controlled_landfill": 1.0 },
+        "reject_allocations": { "disp_landfill": 1.0 },
+        "unsold_allocations": { "disp_landfill": 1.0 },
+        "facility_capacity": 1000000000,
+        "tau_transfer": 1.0,
+        "buyer_allocations": {
+          "buy_recycler": {
+            "buyer_class": "industry_direct",
+            "material_shares": { "PET": 1.0 },
+            "prices_obs": { "PET": 1200 }
+          }
+        },
+        "trade_buyer_allocations": {},
+        "R_contract": 0, "R_other": 0,
+        "C_labour": 0, "C_maintenance": 0, "C_equipment": 0,
+        "C_transport": 0, "C_other_op": 0, "C_buy": 0,
+        "payment_rule": "equal_share",
+        "pes_lambda_tonne": 0, "pes_lambda_worker": 0,
+        "pes_lambda_fixed": 0, "pes_lambda_ghg": 0, "pes_cap": 1000000000,
+        "has_mechanised_baseline": false,
+        "has_open_burning_baseline": false,
+        "ef_transport_override": null,
+        "ef_sorting_override": null,
+        "ef_processing_override": null,
+        "roles": []
+      }
+    },
+    {
+      "id": "buy_scrap",
+      "type": "buyerNode",
+      "position": { "x": 850, "y": 120 },
+      "data": { "label": "Scrap dealer", "nodeType": "buyer", "buyer_class": "scrap_yard" }
+    },
+    {
+      "id": "buy_mill",
+      "type": "buyerNode",
+      "position": { "x": 850, "y": 420 },
+      "data": { "label": "Paper mill intermediary", "nodeType": "buyer", "buyer_class": "middleman" }
+    },
+    {
+      "id": "buy_recycler",
+      "type": "buyerNode",
+      "position": { "x": 960, "y": 540 },
+      "data": { "label": "PET recycler", "nodeType": "buyer", "buyer_class": "industry_direct" }
+    },
+    {
+      "id": "disp_landfill",
+      "type": "disposalNode",
+      "position": { "x": 430, "y": 800 },
+      "data": { "label": "Sanitary landfill", "nodeType": "disposal", "disposal_type": "controlled_landfill" }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "src_test", "target": "cfg_pickers_a", "animated": true, "style": { "stroke": "#94a3b8", "strokeWidth": 2 } },
+    { "id": "e2", "source": "src_test", "target": "cfg_pickers_b", "animated": true, "style": { "stroke": "#94a3b8", "strokeWidth": 2 } },
+    { "id": "e3", "source": "src_test", "target": "cfg_coop", "animated": true, "style": { "stroke": "#94a3b8", "strokeWidth": 2 } },
+    { "id": "e4", "source": "src_test", "target": "disp_landfill", "animated": true, "style": { "stroke": "#94a3b8", "strokeWidth": 2 } },
+    { "id": "e5", "source": "cfg_pickers_a", "target": "buy_scrap", "animated": true, "style": { "stroke": "#94a3b8", "strokeWidth": 2 } },
+    { "id": "e6", "source": "cfg_pickers_b", "target": "buy_scrap", "animated": true, "style": { "stroke": "#94a3b8", "strokeWidth": 2 } },
+    { "id": "e7", "source": "cfg_pickers_a", "target": "disp_landfill", "animated": true, "style": { "stroke": "#94a3b8", "strokeWidth": 2 } },
+    { "id": "e8", "source": "cfg_coop", "target": "buy_mill", "animated": true, "style": { "stroke": "#94a3b8", "strokeWidth": 2 } },
+    { "id": "e9", "source": "cfg_coop", "target": "cfg_desk", "animated": true, "style": { "stroke": "#94a3b8", "strokeWidth": 2 } },
+    { "id": "e10", "source": "cfg_coop", "target": "disp_landfill", "animated": true, "style": { "stroke": "#94a3b8", "strokeWidth": 2 } },
+    { "id": "e11", "source": "cfg_desk", "target": "buy_recycler", "animated": true, "style": { "stroke": "#94a3b8", "strokeWidth": 2 } }
+  ]
+}

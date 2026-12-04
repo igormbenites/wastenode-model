@@ -1,0 +1,3237 @@
+{
+ "meta": {
+  "base_case": "sao_carlos_case1_municipal_msw.json",
+  "min_wage_monthly": 1518.0,
+  "horizons": {
+   "H1": {
+    "year": 2028,
+    "pop": 257257,
+    "coverage": 0.5,
+    "adhesion": 0.3,
+    "eff": 0.45
+   },
+   "H2": {
+    "year": 2030,
+    "pop": 259101,
+    "coverage": 1.0,
+    "adhesion": 0.51,
+    "eff": 0.6
+   },
+   "H3": {
+    "year": 2036,
+    "pop": 260278,
+    "coverage": 1.0,
+    "adhesion": 0.67,
+    "eff": 0.75
+   },
+   "H4": {
+    "year": 2045,
+    "pop": 258467,
+    "coverage": 1.0,
+    "adhesion": 0.85,
+    "eff": 0.9
+   }
+  },
+  "g_pc": 0.7742327,
+  "c_cont": 0.2175,
+  "member_draw_monthly": 3068.1,
+  "member_draw_mw": 2.02,
+  "benef_cost_plastic_per_t": 900.0,
+  "benef_cost_glass_per_t": 200.0,
+  "contract_split_core": 0.5,
+  "contract_required_monthly": {
+   "H1": 214735.0,
+   "H2": 341340.0,
+   "H3": 0.0,
+   "H4": 0.0
+  },
+  "cvmr_cooperados": 80,
+  "pes_share": 0.4,
+  "pes_lambda_per_t": {
+   "H1": 418.4,
+   "H2": 418.6,
+   "H3": 418.7,
+   "H4": 418.5
+  },
+  "f2_table": {
+   "Cardboard": 650,
+   "Paper": 700,
+   "LDPE": 1700,
+   "Other_Plastics": 1340,
+   "Glass_Clear": 650,
+   "Aluminium": 4720,
+   "Steel": 870
+  },
+  "glass_x3_from": "H2",
+  "plastics_x2_from": "H3",
+  "price_bands": {
+   "Paper": [
+    360.0,
+    700.0
+   ],
+   "LDPE": [
+    1000.0,
+    1700.0
+   ],
+   "Glass_Clear": [
+    220.0,
+    650.0
+   ],
+   "Other_Plastics": [
+    900.0,
+    1900.0
+   ],
+   "Cardboard": [
+    360.0,
+    700.0
+   ]
+  },
+  "mc_n": 500,
+  "rng_seed": 20260611
+ },
+ "scenarios": {
+  "B0": {
+   "physical": {
+    "M_generated_tpy": 56989.32,
+    "M_contamination_tpy": 15840.48,
+    "M_captured_tpy": 0,
+    "M_recovered_gross_tpy": 0,
+    "M_sold_tpy": 0,
+    "M_reject_disposed_tpy": 0,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 56989.32,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 0,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 56989.3,
+   "terminal_states": {
+    "sale": 0.0,
+    "reject_disposal": 0.0,
+    "unsold_disposal": 0.0,
+    "formal_collection": 56989.32,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 0.0,
+    "transfer_loss": 0.0,
+    "contamination": 15840.48
+   },
+   "configs": {},
+   "economics": {},
+   "roles": [],
+   "layer_a": {},
+   "layer_b": {
+    "municipal_system": {
+     "transport": 569.9,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 114.0,
+     "total": 683.9
+    }
+   },
+   "closure": {
+    "M_gen": 72829.8,
+    "Delta": 0.0,
+    "epsilon": 0.0,
+    "balanced": true
+   },
+   "warnings": [],
+   "name": "B0 — formal-only representation (2024)"
+  },
+  "B1": {
+   "physical": {
+    "M_generated_tpy": 56989.32,
+    "M_contamination_tpy": 15840.48,
+    "M_captured_tpy": 1901.53,
+    "M_recovered_gross_tpy": 996.42,
+    "M_sold_tpy": 996.42,
+    "M_reject_disposed_tpy": 858.71,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 55087.79,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 46.4,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 55087.8,
+   "terminal_states": {
+    "sale": 996.42,
+    "reject_disposal": 858.71,
+    "unsold_disposal": 0.0,
+    "formal_collection": 55087.79,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 46.4,
+    "transfer_loss": 0.0,
+    "contamination": 15840.48
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.73,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 673.0,
+     "sold": 673.0,
+     "traded_out": 0,
+     "reject_disposed": 138.62,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.589,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 13.869
+     }
+    },
+    "COOPERVIDA, formal cooperative (observed 2024/2025)": {
+     "captured": 1064.8,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 323.42,
+     "sold": 323.42,
+     "traded_out": 0,
+     "reject_disposed": 720.08,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 55.632,
+      "Other_Plastics": 86.453,
+      "Steel": 230.2,
+      "Glass_Clear": 172.65,
+      "Cardboard": 424.591,
+      "LDPE": 95.277
+     },
+     "sold_by_material": {
+      "Paper": 21.709,
+      "Other_Plastics": 18.741,
+      "Glass_Clear": 11.979,
+      "Cardboard": 176.759,
+      "Steel": 81.846,
+      "LDPE": 12.39
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 632497.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 628897.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, formal cooperative (observed 2024/2025)": {
+     "R_mat": 255259.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 1188852.0,
+     "R_PES": 0.0,
+     "C_total": 339600.0,
+     "C_buy_trade": 0.0,
+     "Net": 1104511.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 349.4,
+     "mw_ratio": 0.23
+    },
+    {
+     "config": "COOPERVIDA, formal cooperative (observed 2024/2025)",
+     "role": "COOPERVIDA members",
+     "headcount": 30,
+     "monthly_income": 3068.1,
+     "mw_ratio": 2.021
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": -918.4,
+     "E2": -661.1,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1579.5
+    },
+    "COOPERVIDA, formal cooperative (observed 2024/2025)": {
+     "E1": -738.3,
+     "E2": -258.8,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -997.1
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, formal cooperative (observed 2024/2025)": {
+     "transport": 10.6,
+     "sorting": 5.2,
+     "processing": 3.2,
+     "disposal": 1.4,
+     "total": 20.5
+    },
+    "municipal_system": {
+     "transport": 550.9,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 110.2,
+     "total": 661.1
+    }
+   },
+   "closure": {
+    "M_gen": 72829.8,
+    "Delta": 0.0,
+    "epsilon": 0.0,
+    "balanced": true
+   },
+   "warnings": [],
+   "name": "B1 — calibrated coexistence baseline (2024)"
+  },
+  "H1a": {
+   "physical": {
+    "M_generated_tpy": 56887.38,
+    "M_contamination_tpy": 15812.15,
+    "M_captured_tpy": 3741.76,
+    "M_recovered_gross_tpy": 1979.2,
+    "M_sold_tpy": 1979.2,
+    "M_reject_disposed_tpy": 1679.36,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 53145.62,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 83.2,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 53145.6,
+   "terminal_states": {
+    "sale": 1979.2,
+    "reject_disposal": 1679.36,
+    "unsold_disposal": 0.0,
+    "formal_collection": 53145.62,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 83.2,
+    "transfer_loss": 0.0,
+    "contamination": 15812.15
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.7,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 672.97,
+     "sold": 672.97,
+     "traded_out": 0,
+     "reject_disposed": 138.62,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.563,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 13.844
+     }
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "captured": 2905.06,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 1306.23,
+     "sold": 1306.23,
+     "traded_out": 0,
+     "reject_disposed": 1540.73,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 262.811,
+      "Other_Plastics": 751.349,
+      "Steel": 104.684,
+      "Glass_Clear": 254.082,
+      "Cardboard": 670.651,
+      "LDPE": 861.485
+     },
+     "sold_by_material": {
+      "Paper": 188.282,
+      "Other_Plastics": 299.014,
+      "Glass_Clear": 32.365,
+      "Cardboard": 512.561,
+      "Steel": 68.33,
+      "LDPE": 205.676
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 632380.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 628780.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "R_mat": 1295773.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 2576820.0,
+     "R_PES": 0.0,
+     "C_total": 3872593.0,
+     "C_buy_trade": 0.0,
+     "Net": 0.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 349.3,
+     "mw_ratio": 0.23
+    },
+    {
+     "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
+     "role": "Cooperados CVMR",
+     "headcount": 80,
+     "monthly_income": 3068.1,
+     "mw_ratio": 2.021
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": -918.4,
+     "E2": -660.9,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1579.3
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "E1": -2607.1,
+     "E2": -972.8,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -3580.0
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "transport": 29.1,
+     "sorting": 22.8,
+     "processing": 13.1,
+     "disposal": 3.1,
+     "total": 68.0
+    },
+    "municipal_system": {
+     "transport": 531.5,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 106.3,
+     "total": 637.7
+    }
+   },
+   "closure": {
+    "M_gen": 72699.53,
+    "Delta": 0.0,
+    "epsilon": 0.0,
+    "balanced": true
+   },
+   "warnings": [],
+   "name": "H1a — 2028 PMCS (cov 50%, adh 30%, eff 45%, expansion only)"
+  },
+  "H1b": {
+   "physical": {
+    "M_generated_tpy": 56887.38,
+    "M_contamination_tpy": 15812.15,
+    "M_captured_tpy": 3741.76,
+    "M_recovered_gross_tpy": 2652.18,
+    "M_sold_tpy": 1979.2,
+    "M_reject_disposed_tpy": 1679.36,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 53145.62,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 83.2,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 53145.6,
+   "terminal_states": {
+    "sale": 1979.2,
+    "reject_disposal": 1679.36,
+    "unsold_disposal": 0.0,
+    "formal_collection": 53145.62,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 83.2,
+    "transfer_loss": 0.0,
+    "contamination": 15812.15
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.7,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 672.97,
+     "sold": 0,
+     "traded_out": 672.97,
+     "reject_disposed": 138.62,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.563,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {}
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "captured": 2905.06,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 1306.23,
+     "sold": 1306.23,
+     "traded_out": 0,
+     "reject_disposed": 1540.73,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 262.811,
+      "Other_Plastics": 751.349,
+      "Steel": 104.684,
+      "Glass_Clear": 254.082,
+      "Cardboard": 670.651,
+      "LDPE": 861.485
+     },
+     "sold_by_material": {
+      "Paper": 188.282,
+      "Other_Plastics": 299.014,
+      "Glass_Clear": 32.365,
+      "Cardboard": 512.561,
+      "Steel": 68.33,
+      "LDPE": 205.676
+     }
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "captured": 0,
+     "delivered": 0,
+     "trade_in": 672.97,
+     "recovered": 672.97,
+     "sold": 672.97,
+     "traded_out": 0,
+     "reject_disposed": 0,
+     "unsold_disposed": 0,
+     "captured_by_material": {},
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 13.844
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 703898.0,
+     "R_mat_trade": 703898.0,
+     "R_contract": 0.0,
+     "R_PES": 281559.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 981858.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "R_mat": 1295773.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 2576820.0,
+     "R_PES": 0.0,
+     "C_total": 3872593.0,
+     "C_buy_trade": 0.0,
+     "Net": 0.0,
+     "tau_fair": 1.0
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "R_mat": 703898.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 703898.0,
+     "C_buy_trade": 703898.0,
+     "Net": 0.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 545.5,
+     "mw_ratio": 0.359
+    },
+    {
+     "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
+     "role": "Cooperados CVMR",
+     "headcount": 80,
+     "monthly_income": 3068.1,
+     "mw_ratio": 2.021
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": 0.0,
+     "E2": 0.0,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": 0.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "E1": -2607.1,
+     "E2": -972.8,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -3580.0
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "E1": -918.4,
+     "E2": -660.9,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1579.3
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "transport": 29.1,
+     "sorting": 22.8,
+     "processing": 13.1,
+     "disposal": 3.1,
+     "total": 68.0
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "transport": 6.7,
+     "sorting": 3.4,
+     "processing": 6.7,
+     "disposal": 0.0,
+     "total": 16.8
+    },
+    "municipal_system": {
+     "transport": 531.5,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 106.3,
+     "total": 637.7
+    }
+   },
+   "closure": {
+    "M_gen": 72699.53,
+    "Delta": 0.0,
+    "epsilon": 0.0,
+    "balanced": true
+   },
+   "warnings": [],
+   "name": "H1b — 2028 PMCS (cov 50%, adh 30%, eff 45%, inclusive integration)"
+  },
+  "H1x": {
+   "physical": {
+    "M_generated_tpy": 56887.38,
+    "M_contamination_tpy": 15812.15,
+    "M_captured_tpy": 3741.76,
+    "M_recovered_gross_tpy": 1060.35,
+    "M_sold_tpy": 1060.35,
+    "M_reject_disposed_tpy": 2598.21,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 53145.62,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 83.2,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 53145.6,
+   "terminal_states": {
+    "sale": 1060.35,
+    "reject_disposal": 2598.21,
+    "unsold_disposal": 0.0,
+    "formal_collection": 53145.62,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 83.2,
+    "transfer_loss": 0.0,
+    "contamination": 15812.15
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.7,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 672.97,
+     "sold": 672.97,
+     "traded_out": 0,
+     "reject_disposed": 138.62,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.563,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 13.844
+     }
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "captured": 2905.06,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 387.37,
+     "sold": 387.37,
+     "traded_out": 0,
+     "reject_disposed": 2459.59,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 262.811,
+      "Other_Plastics": 751.349,
+      "Steel": 104.684,
+      "Glass_Clear": 254.082,
+      "Cardboard": 670.651,
+      "LDPE": 861.485
+     },
+     "sold_by_material": {
+      "Paper": 55.837,
+      "Other_Plastics": 88.675,
+      "Glass_Clear": 9.598,
+      "Cardboard": 152.005,
+      "Steel": 20.264,
+      "LDPE": 60.995
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 632380.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 628780.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "R_mat": 384274.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 1188852.0,
+     "R_PES": 0.0,
+     "C_total": 339600.0,
+     "C_buy_trade": 0.0,
+     "Net": 1233526.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 349.3,
+     "mw_ratio": 0.23
+    },
+    {
+     "config": "COOPERVIDA, current shed (infrastructure lag)",
+     "role": "COOPERVIDA members",
+     "headcount": 30,
+     "monthly_income": 3426.5,
+     "mw_ratio": 2.257
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": -918.4,
+     "E2": -660.9,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1579.3
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "E1": -773.2,
+     "E2": -288.5,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1061.7
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "transport": 29.1,
+     "sorting": 14.2,
+     "processing": 3.9,
+     "disposal": 4.9,
+     "total": 52.1
+    },
+    "municipal_system": {
+     "transport": 531.5,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 106.3,
+     "total": 637.7
+    }
+   },
+   "closure": {
+    "M_gen": 72699.53,
+    "Delta": 0.0,
+    "epsilon": 0.0,
+    "balanced": true
+   },
+   "warnings": [
+    "Config 'COOPERVIDA, current shed (infrastructure lag)': source-capture capability 2907.2 t/yr exceeds facility_capacity 1550.0 t/yr - inflow above capacity will be rejected unprocessed"
+   ],
+   "name": "H1x — 2028 PMCS (cov 50%, adh 30%, eff 45%, infrastructure lag)"
+  },
+  "H2a": {
+   "physical": {
+    "M_generated_tpy": 57295.14,
+    "M_contamination_tpy": 15925.49,
+    "M_captured_tpy": 10784.81,
+    "M_recovered_gross_tpy": 6639.4,
+    "M_sold_tpy": 6639.4,
+    "M_reject_disposed_tpy": 3921.35,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 46510.33,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 224.06,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 46510.3,
+   "terminal_states": {
+    "sale": 6639.4,
+    "reject_disposal": 3921.35,
+    "unsold_disposal": 0.0,
+    "formal_collection": 46510.33,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 224.06,
+    "transfer_loss": 0.0,
+    "contamination": 15925.49
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.8,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 673.07,
+     "sold": 673.07,
+     "traded_out": 0,
+     "reject_disposed": 138.63,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.668,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 13.943
+     }
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "captured": 9948.01,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 5966.33,
+     "sold": 5966.33,
+     "traded_out": 0,
+     "reject_disposed": 3782.72,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 899.963,
+      "Other_Plastics": 2572.896,
+      "Steel": 358.477,
+      "Glass_Clear": 870.07,
+      "Cardboard": 2296.558,
+      "LDPE": 2950.046
+     },
+     "sold_by_material": {
+      "Paper": 837.865,
+      "Other_Plastics": 1479.12,
+      "Glass_Clear": 160.097,
+      "Cardboard": 2138.095,
+      "Steel": 333.742,
+      "LDPE": 1017.409
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 632849.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 629249.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "R_mat": 6290430.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 4096079.0,
+     "R_PES": 0.0,
+     "C_total": 10386509.0,
+     "C_buy_trade": 0.0,
+     "Net": 1.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 349.6,
+     "mw_ratio": 0.23
+    },
+    {
+     "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
+     "role": "Cooperados CVMR",
+     "headcount": 195,
+     "monthly_income": 3068.1,
+     "mw_ratio": 2.021
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": -918.4,
+     "E2": -662.0,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1580.4
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "E1": -11070.6,
+     "E2": -4406.1,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -15476.7
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "transport": 99.5,
+     "sorting": 78.0,
+     "processing": 59.7,
+     "disposal": 7.6,
+     "total": 244.7
+    },
+    "municipal_system": {
+     "transport": 465.1,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 93.0,
+     "total": 558.1
+    }
+   },
+   "closure": {
+    "M_gen": 73220.63,
+    "Delta": 0.0,
+    "epsilon": 0.0,
+    "balanced": true
+   },
+   "warnings": [],
+   "name": "H2a — 2030 PMCS (cov 100%, adh 51%, eff 60%, expansion only)"
+  },
+  "H2b": {
+   "physical": {
+    "M_generated_tpy": 57295.14,
+    "M_contamination_tpy": 15925.49,
+    "M_captured_tpy": 10784.81,
+    "M_recovered_gross_tpy": 7312.48,
+    "M_sold_tpy": 6639.4,
+    "M_reject_disposed_tpy": 3921.35,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 46510.33,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 224.06,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 46510.3,
+   "terminal_states": {
+    "sale": 6639.4,
+    "reject_disposal": 3921.35,
+    "unsold_disposal": 0.0,
+    "formal_collection": 46510.33,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 224.06,
+    "transfer_loss": 0.0,
+    "contamination": 15925.49
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.8,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 673.07,
+     "sold": 0,
+     "traded_out": 673.07,
+     "reject_disposed": 138.63,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.668,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {}
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "captured": 9948.01,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 5966.33,
+     "sold": 5966.33,
+     "traded_out": 0,
+     "reject_disposed": 3782.72,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 899.963,
+      "Other_Plastics": 2572.896,
+      "Steel": 358.477,
+      "Glass_Clear": 870.07,
+      "Cardboard": 2296.558,
+      "LDPE": 2950.046
+     },
+     "sold_by_material": {
+      "Paper": 837.865,
+      "Other_Plastics": 1479.12,
+      "Glass_Clear": 160.097,
+      "Cardboard": 2138.095,
+      "Steel": 333.742,
+      "LDPE": 1017.409
+     }
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "captured": 0,
+     "delivered": 0,
+     "trade_in": 673.07,
+     "recovered": 673.07,
+     "sold": 673.07,
+     "traded_out": 0,
+     "reject_disposed": 0,
+     "unsold_disposed": 0,
+     "captured_by_material": {},
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 13.943
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 704367.0,
+     "R_mat_trade": 704367.0,
+     "R_contract": 0.0,
+     "R_PES": 281747.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 982513.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "R_mat": 6290430.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 4096079.0,
+     "R_PES": 0.0,
+     "C_total": 10386509.0,
+     "C_buy_trade": 0.0,
+     "Net": 1.0,
+     "tau_fair": 1.0
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "R_mat": 713190.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 704367.0,
+     "C_buy_trade": 704367.0,
+     "Net": 8823.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 545.8,
+     "mw_ratio": 0.36
+    },
+    {
+     "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
+     "role": "Cooperados CVMR",
+     "headcount": 195,
+     "monthly_income": 3068.1,
+     "mw_ratio": 2.021
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": 0.0,
+     "E2": 0.0,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": 0.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "E1": -11070.6,
+     "E2": -4406.1,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -15476.7
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "E1": -918.4,
+     "E2": -662.0,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1580.4
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "transport": 99.5,
+     "sorting": 78.0,
+     "processing": 59.7,
+     "disposal": 7.6,
+     "total": 244.7
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "transport": 6.7,
+     "sorting": 3.4,
+     "processing": 6.7,
+     "disposal": 0.0,
+     "total": 16.8
+    },
+    "municipal_system": {
+     "transport": 465.1,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 93.0,
+     "total": 558.1
+    }
+   },
+   "closure": {
+    "M_gen": 73220.63,
+    "Delta": 0.0,
+    "epsilon": 0.0,
+    "balanced": true
+   },
+   "warnings": [],
+   "name": "H2b — 2030 PMCS (cov 100%, adh 51%, eff 60%, inclusive integration)"
+  },
+  "H2x": {
+   "physical": {
+    "M_generated_tpy": 57295.14,
+    "M_contamination_tpy": 15925.49,
+    "M_captured_tpy": 10784.81,
+    "M_recovered_gross_tpy": 1060.45,
+    "M_sold_tpy": 1060.45,
+    "M_reject_disposed_tpy": 9500.3,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 46510.33,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 224.06,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 46510.3,
+   "terminal_states": {
+    "sale": 1060.45,
+    "reject_disposal": 9500.3,
+    "unsold_disposal": 0.0,
+    "formal_collection": 46510.33,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 224.06,
+    "transfer_loss": 0.0,
+    "contamination": 15925.49
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.8,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 673.07,
+     "sold": 673.07,
+     "traded_out": 0,
+     "reject_disposed": 138.63,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.668,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 13.943
+     }
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "captured": 9948.01,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 387.37,
+     "sold": 387.37,
+     "traded_out": 0,
+     "reject_disposed": 9361.68,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 899.963,
+      "Other_Plastics": 2572.896,
+      "Steel": 358.477,
+      "Glass_Clear": 870.07,
+      "Cardboard": 2296.558,
+      "LDPE": 2950.046
+     },
+     "sold_by_material": {
+      "Paper": 55.837,
+      "Other_Plastics": 88.675,
+      "Glass_Clear": 9.598,
+      "Cardboard": 152.005,
+      "Steel": 20.264,
+      "LDPE": 60.995
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 632849.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 629249.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "R_mat": 384274.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 1188852.0,
+     "R_PES": 0.0,
+     "C_total": 339600.0,
+     "C_buy_trade": 0.0,
+     "Net": 1233526.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 349.6,
+     "mw_ratio": 0.23
+    },
+    {
+     "config": "COOPERVIDA, current shed (infrastructure lag)",
+     "role": "COOPERVIDA members",
+     "headcount": 30,
+     "monthly_income": 3426.5,
+     "mw_ratio": 2.257
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": -918.4,
+     "E2": -662.0,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1580.4
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "E1": -773.2,
+     "E2": -288.5,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1061.7
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "transport": 99.5,
+     "sorting": 48.7,
+     "processing": 3.9,
+     "disposal": 18.7,
+     "total": 170.8
+    },
+    "municipal_system": {
+     "transport": 465.1,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 93.0,
+     "total": 558.1
+    }
+   },
+   "closure": {
+    "M_gen": 73220.63,
+    "Delta": 0.0,
+    "epsilon": 0.0,
+    "balanced": true
+   },
+   "warnings": [
+    "Config 'COOPERVIDA, current shed (infrastructure lag)': source-capture capability 9955.5 t/yr exceeds facility_capacity 1550.0 t/yr - inflow above capacity will be rejected unprocessed"
+   ],
+   "name": "H2x — 2030 PMCS (cov 100%, adh 51%, eff 60%, infrastructure lag)"
+  },
+  "H3a": {
+   "physical": {
+    "M_generated_tpy": 57555.41,
+    "M_contamination_tpy": 15997.83,
+    "M_captured_tpy": 13965.19,
+    "M_recovered_gross_tpy": 10517.59,
+    "M_sold_tpy": 10517.59,
+    "M_reject_disposed_tpy": 3159.93,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 43590.22,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 287.67,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 43590.2,
+   "terminal_states": {
+    "sale": 10517.59,
+    "reject_disposal": 3159.93,
+    "unsold_disposal": 0.0,
+    "formal_collection": 43590.22,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 287.67,
+    "transfer_loss": 0.0,
+    "contamination": 15997.83
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.87,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 673.14,
+     "sold": 673.14,
+     "traded_out": 0,
+     "reject_disposed": 138.63,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.734,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 14.006
+     }
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "captured": 13128.32,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 9844.45,
+     "sold": 9844.45,
+     "traded_out": 0,
+     "reject_disposed": 3021.3,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 1187.675,
+      "Other_Plastics": 3395.434,
+      "Steel": 473.08,
+      "Glass_Clear": 1148.226,
+      "Cardboard": 3030.752,
+      "LDPE": 3893.155
+     },
+     "sold_by_material": {
+      "Paper": 1105.725,
+      "Other_Plastics": 3049.221,
+      "Glass_Clear": 330.042,
+      "Cardboard": 2821.63,
+      "Steel": 440.438,
+      "LDPE": 2097.399
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 633148.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 629548.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "R_mat": 18937898.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 18387009.0,
+     "C_buy_trade": 0.0,
+     "Net": 550889.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 349.7,
+     "mw_ratio": 0.23
+    },
+    {
+     "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
+     "role": "Cooperados CVMR",
+     "headcount": 258,
+     "monthly_income": 3068.1,
+     "mw_ratio": 2.021
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": -918.4,
+     "E2": -662.7,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1581.1
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "E1": -14609.8,
+     "E2": -7059.6,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -21669.3
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "transport": 131.3,
+     "sorting": 102.9,
+     "processing": 98.4,
+     "disposal": 6.0,
+     "total": 338.7
+    },
+    "municipal_system": {
+     "transport": 435.9,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 87.2,
+     "total": 523.1
+    }
+   },
+   "closure": {
+    "M_gen": 73553.24,
+    "Delta": 0.0,
+    "epsilon": 1.9784192122505876e-16,
+    "balanced": true
+   },
+   "warnings": [],
+   "name": "H3a — 2036 PMCS (cov 100%, adh 67%, eff 75%, expansion only)"
+  },
+  "H3b": {
+   "physical": {
+    "M_generated_tpy": 57555.41,
+    "M_contamination_tpy": 15997.83,
+    "M_captured_tpy": 13965.19,
+    "M_recovered_gross_tpy": 11190.73,
+    "M_sold_tpy": 10517.59,
+    "M_reject_disposed_tpy": 3159.93,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 43590.22,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 287.67,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 43590.2,
+   "terminal_states": {
+    "sale": 10517.59,
+    "reject_disposal": 3159.93,
+    "unsold_disposal": 0.0,
+    "formal_collection": 43590.22,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 287.67,
+    "transfer_loss": 0.0,
+    "contamination": 15997.83
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.87,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 673.14,
+     "sold": 0,
+     "traded_out": 673.14,
+     "reject_disposed": 138.63,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.734,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {}
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "captured": 13128.32,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 9844.45,
+     "sold": 9844.45,
+     "traded_out": 0,
+     "reject_disposed": 3021.3,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 1187.675,
+      "Other_Plastics": 3395.434,
+      "Steel": 473.08,
+      "Glass_Clear": 1148.226,
+      "Cardboard": 3030.752,
+      "LDPE": 3893.155
+     },
+     "sold_by_material": {
+      "Paper": 1105.725,
+      "Other_Plastics": 3049.221,
+      "Glass_Clear": 330.042,
+      "Cardboard": 2821.63,
+      "Steel": 440.438,
+      "LDPE": 2097.399
+     }
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "captured": 0,
+     "delivered": 0,
+     "trade_in": 673.14,
+     "recovered": 673.14,
+     "sold": 673.14,
+     "traded_out": 0,
+     "reject_disposed": 0,
+     "unsold_disposed": 0,
+     "captured_by_material": {},
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 14.006
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 704666.0,
+     "R_mat_trade": 704666.0,
+     "R_contract": 0.0,
+     "R_PES": 281866.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 982932.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "R_mat": 18937898.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 18387009.0,
+     "C_buy_trade": 0.0,
+     "Net": 550889.0,
+     "tau_fair": 1.0
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "R_mat": 1001674.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 704666.0,
+     "C_buy_trade": 704666.0,
+     "Net": 297008.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 546.1,
+     "mw_ratio": 0.36
+    },
+    {
+     "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
+     "role": "Cooperados CVMR",
+     "headcount": 258,
+     "monthly_income": 3068.1,
+     "mw_ratio": 2.021
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": 0.0,
+     "E2": 0.0,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": 0.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "E1": -14609.8,
+     "E2": -7059.6,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -21669.3
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "E1": -918.4,
+     "E2": -662.7,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1581.1
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "transport": 131.3,
+     "sorting": 102.9,
+     "processing": 98.4,
+     "disposal": 6.0,
+     "total": 338.7
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "transport": 6.7,
+     "sorting": 3.4,
+     "processing": 6.7,
+     "disposal": 0.0,
+     "total": 16.8
+    },
+    "municipal_system": {
+     "transport": 435.9,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 87.2,
+     "total": 523.1
+    }
+   },
+   "closure": {
+    "M_gen": 73553.24,
+    "Delta": 0.0,
+    "epsilon": 1.9784192122505876e-16,
+    "balanced": true
+   },
+   "warnings": [],
+   "name": "H3b — 2036 PMCS (cov 100%, adh 67%, eff 75%, inclusive integration)"
+  },
+  "H3x": {
+   "physical": {
+    "M_generated_tpy": 57555.41,
+    "M_contamination_tpy": 15997.83,
+    "M_captured_tpy": 13965.19,
+    "M_recovered_gross_tpy": 1060.51,
+    "M_sold_tpy": 1060.51,
+    "M_reject_disposed_tpy": 12617.01,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 43590.22,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 287.67,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 43590.2,
+   "terminal_states": {
+    "sale": 1060.51,
+    "reject_disposal": 12617.01,
+    "unsold_disposal": 0.0,
+    "formal_collection": 43590.22,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 287.67,
+    "transfer_loss": 0.0,
+    "contamination": 15997.83
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.87,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 673.14,
+     "sold": 673.14,
+     "traded_out": 0,
+     "reject_disposed": 138.63,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.734,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 14.006
+     }
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "captured": 13128.32,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 387.37,
+     "sold": 387.37,
+     "traded_out": 0,
+     "reject_disposed": 12478.38,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 1187.675,
+      "Other_Plastics": 3395.434,
+      "Steel": 473.08,
+      "Glass_Clear": 1148.226,
+      "Cardboard": 3030.752,
+      "LDPE": 3893.155
+     },
+     "sold_by_material": {
+      "Paper": 55.837,
+      "Other_Plastics": 88.675,
+      "Glass_Clear": 9.598,
+      "Cardboard": 152.005,
+      "Steel": 20.264,
+      "LDPE": 60.995
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 633148.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 629548.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "R_mat": 384274.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 1188852.0,
+     "R_PES": 0.0,
+     "C_total": 339600.0,
+     "C_buy_trade": 0.0,
+     "Net": 1233526.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 349.7,
+     "mw_ratio": 0.23
+    },
+    {
+     "config": "COOPERVIDA, current shed (infrastructure lag)",
+     "role": "COOPERVIDA members",
+     "headcount": 30,
+     "monthly_income": 3426.5,
+     "mw_ratio": 2.257
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": -918.4,
+     "E2": -662.7,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1581.1
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "E1": -773.2,
+     "E2": -288.5,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1061.7
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "transport": 131.3,
+     "sorting": 64.3,
+     "processing": 3.9,
+     "disposal": 25.0,
+     "total": 224.4
+    },
+    "municipal_system": {
+     "transport": 435.9,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 87.2,
+     "total": 523.1
+    }
+   },
+   "closure": {
+    "M_gen": 73553.24,
+    "Delta": 0.0,
+    "epsilon": 1.9784192122505876e-16,
+    "balanced": true
+   },
+   "warnings": [
+    "Config 'COOPERVIDA, current shed (infrastructure lag)': source-capture capability 13138.2 t/yr exceeds facility_capacity 1550.0 t/yr - inflow above capacity will be rejected unprocessed"
+   ],
+   "name": "H3x — 2036 PMCS (cov 100%, adh 67%, eff 75%, infrastructure lag)"
+  },
+  "H4a": {
+   "physical": {
+    "M_generated_tpy": 57154.95,
+    "M_contamination_tpy": 15886.52,
+    "M_captured_tpy": 17253.99,
+    "M_recovered_gross_tpy": 15444.37,
+    "M_sold_tpy": 15444.37,
+    "M_reject_disposed_tpy": 1456.18,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 39900.95,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 353.45,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 39901.0,
+   "terminal_states": {
+    "sale": 15444.37,
+    "reject_disposal": 1456.18,
+    "unsold_disposal": 0.0,
+    "formal_collection": 39900.95,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 353.45,
+    "transfer_loss": 0.0,
+    "contamination": 15886.52
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.77,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 673.04,
+     "sold": 673.04,
+     "traded_out": 0,
+     "reject_disposed": 138.63,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.632,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 13.909
+     }
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "captured": 16417.22,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 14771.33,
+     "sold": 14771.33,
+     "traded_out": 0,
+     "reject_disposed": 1317.55,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 1496.268,
+      "Other_Plastics": 4277.668,
+      "Steel": 473.777,
+      "Glass_Clear": 1446.569,
+      "Cardboard": 3818.23,
+      "LDPE": 4904.712
+     },
+     "sold_by_material": {
+      "Paper": 1393.025,
+      "Other_Plastics": 3982.509,
+      "Glass_Clear": 833.647,
+      "Cardboard": 3554.773,
+      "Steel": 441.087,
+      "LDPE": 4566.287
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 632688.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 629088.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "R_mat": 31493575.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 25105180.0,
+     "C_buy_trade": 0.0,
+     "Net": 6388395.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 349.5,
+     "mw_ratio": 0.23
+    },
+    {
+     "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
+     "role": "Cooperados CVMR",
+     "headcount": 325,
+     "monthly_income": 3068.1,
+     "mw_ratio": 2.021
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": -918.4,
+     "E2": -661.6,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1580.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "E1": -18405.8,
+     "E2": -10924.8,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -29330.6
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "transport": 164.2,
+     "sorting": 128.7,
+     "processing": 147.7,
+     "disposal": 2.6,
+     "total": 443.2
+    },
+    "municipal_system": {
+     "transport": 399.0,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 79.8,
+     "total": 478.8
+    }
+   },
+   "closure": {
+    "M_gen": 73041.47,
+    "Delta": 0.0,
+    "epsilon": 0.0,
+    "balanced": true
+   },
+   "warnings": [],
+   "name": "H4a — 2045 PMCS (cov 100%, adh 85%, eff 90%, expansion only)"
+  },
+  "H4b": {
+   "physical": {
+    "M_generated_tpy": 57154.95,
+    "M_contamination_tpy": 15886.52,
+    "M_captured_tpy": 17253.99,
+    "M_recovered_gross_tpy": 16117.41,
+    "M_sold_tpy": 15444.37,
+    "M_reject_disposed_tpy": 1456.18,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 39900.95,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 353.45,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 39901.0,
+   "terminal_states": {
+    "sale": 15444.37,
+    "reject_disposal": 1456.18,
+    "unsold_disposal": 0.0,
+    "formal_collection": 39900.95,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 353.45,
+    "transfer_loss": 0.0,
+    "contamination": 15886.52
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.77,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 673.04,
+     "sold": 0,
+     "traded_out": 673.04,
+     "reject_disposed": 138.63,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.632,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {}
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "captured": 16417.22,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 14771.33,
+     "sold": 14771.33,
+     "traded_out": 0,
+     "reject_disposed": 1317.55,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 1496.268,
+      "Other_Plastics": 4277.668,
+      "Steel": 473.777,
+      "Glass_Clear": 1446.569,
+      "Cardboard": 3818.23,
+      "LDPE": 4904.712
+     },
+     "sold_by_material": {
+      "Paper": 1393.025,
+      "Other_Plastics": 3982.509,
+      "Glass_Clear": 833.647,
+      "Cardboard": 3554.773,
+      "Steel": 441.087,
+      "LDPE": 4566.287
+     }
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "captured": 0,
+     "delivered": 0,
+     "trade_in": 673.04,
+     "recovered": 673.04,
+     "sold": 673.04,
+     "traded_out": 0,
+     "reject_disposed": 0,
+     "unsold_disposed": 0,
+     "captured_by_material": {},
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 13.909
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 704206.0,
+     "R_mat_trade": 704206.0,
+     "R_contract": 0.0,
+     "R_PES": 281682.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 982288.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "R_mat": 31493575.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 25105180.0,
+     "C_buy_trade": 0.0,
+     "Net": 6388395.0,
+     "tau_fair": 1.0
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "R_mat": 1001214.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 704206.0,
+     "C_buy_trade": 704206.0,
+     "Net": 297008.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 545.7,
+     "mw_ratio": 0.359
+    },
+    {
+     "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
+     "role": "Cooperados CVMR",
+     "headcount": 325,
+     "monthly_income": 3068.1,
+     "mw_ratio": 2.021
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": 0.0,
+     "E2": 0.0,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": 0.0
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "E1": -18405.8,
+     "E2": -10924.8,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -29330.6
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "E1": -918.4,
+     "E2": -661.6,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1580.0
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
+     "transport": 164.2,
+     "sorting": 128.7,
+     "processing": 147.7,
+     "disposal": 2.6,
+     "total": 443.2
+    },
+    "CVMR, F.2 purchase desk (registered waste pickers)": {
+     "transport": 6.7,
+     "sorting": 3.4,
+     "processing": 6.7,
+     "disposal": 0.0,
+     "total": 16.8
+    },
+    "municipal_system": {
+     "transport": 399.0,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 79.8,
+     "total": 478.8
+    }
+   },
+   "closure": {
+    "M_gen": 73041.47,
+    "Delta": 0.0,
+    "epsilon": 0.0,
+    "balanced": true
+   },
+   "warnings": [],
+   "name": "H4b — 2045 PMCS (cov 100%, adh 85%, eff 90%, inclusive integration)"
+  },
+  "H4x": {
+   "physical": {
+    "M_generated_tpy": 57154.95,
+    "M_contamination_tpy": 15886.52,
+    "M_captured_tpy": 17253.99,
+    "M_recovered_gross_tpy": 1059.11,
+    "M_sold_tpy": 1059.11,
+    "M_reject_disposed_tpy": 15841.43,
+    "M_unsold_disposed_tpy": 0,
+    "M_formal_collection_tpy": 39900.95,
+    "M_outside_coverage_tpy": 0,
+    "M_collection_loss_tpy": 0,
+    "M_delivery_loss_tpy": 353.45,
+    "M_transfer_loss_tpy": 0
+   },
+   "municipal_disposed": 39901.0,
+   "terminal_states": {
+    "sale": 1059.11,
+    "reject_disposal": 15841.43,
+    "unsold_disposal": 0.0,
+    "formal_collection": 39900.95,
+    "collection_loss": 0.0,
+    "outside_coverage": 0.0,
+    "delivery_loss": 353.45,
+    "transfer_loss": 0.0,
+    "contamination": 15886.52
+   },
+   "configs": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "captured": 836.77,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 673.04,
+     "sold": 673.04,
+     "traded_out": 0,
+     "reject_disposed": 138.63,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 87.461,
+      "Other_Plastics": 169.092,
+      "Aluminium": 14.632,
+      "Steel": 227.4,
+      "Glass_Clear": 23.323,
+      "Cardboard": 209.907,
+      "LDPE": 104.954
+     },
+     "sold_by_material": {
+      "Paper": 63.628,
+      "Other_Plastics": 124.655,
+      "Glass_Clear": 6.787,
+      "Cardboard": 183.249,
+      "Steel": 209.549,
+      "LDPE": 71.264,
+      "Aluminium": 13.909
+     }
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "captured": 16417.22,
+     "delivered": 0,
+     "trade_in": 0,
+     "recovered": 386.07,
+     "sold": 386.07,
+     "traded_out": 0,
+     "reject_disposed": 15702.81,
+     "unsold_disposed": 0,
+     "captured_by_material": {
+      "Paper": 1496.268,
+      "Other_Plastics": 4277.668,
+      "Steel": 473.777,
+      "Glass_Clear": 1446.569,
+      "Cardboard": 3818.23,
+      "LDPE": 4904.712
+     },
+     "sold_by_material": {
+      "Paper": 56.253,
+      "Other_Plastics": 89.336,
+      "Glass_Clear": 9.67,
+      "Cardboard": 153.136,
+      "Steel": 16.228,
+      "LDPE": 61.449
+     }
+    }
+   },
+   "economics": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "R_mat": 632688.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 0.0,
+     "R_PES": 0.0,
+     "C_total": 3600.0,
+     "C_buy_trade": 0.0,
+     "Net": 629088.0,
+     "tau_fair": 1.0
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "R_mat": 383493.0,
+     "R_mat_trade": 0.0,
+     "R_contract": 1188852.0,
+     "R_PES": 0.0,
+     "C_total": 339600.0,
+     "C_buy_trade": 0.0,
+     "Net": 1232745.0,
+     "tau_fair": 1.0
+    }
+   },
+   "roles": [
+    {
+     "config": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+     "role": "Autonomous waste pickers",
+     "headcount": 150,
+     "monthly_income": 349.5,
+     "mw_ratio": 0.23
+    },
+    {
+     "config": "COOPERVIDA, current shed (infrastructure lag)",
+     "role": "COOPERVIDA members",
+     "headcount": 30,
+     "monthly_income": 3424.3,
+     "mw_ratio": 2.256
+    }
+   ],
+   "layer_a": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "E1": -918.4,
+     "E2": -661.6,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1580.0
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "E1": -778.9,
+     "E2": -287.0,
+     "E3": 0.0,
+     "E4": 0.0,
+     "E5": 0.0,
+     "total": -1066.0
+    }
+   },
+   "layer_b": {
+    "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)": {
+     "transport": 8.4,
+     "sorting": 4.1,
+     "processing": 6.7,
+     "disposal": 0.3,
+     "total": 19.4
+    },
+    "COOPERVIDA, current shed (infrastructure lag)": {
+     "transport": 164.2,
+     "sorting": 80.4,
+     "processing": 3.9,
+     "disposal": 31.4,
+     "total": 279.9
+    },
+    "municipal_system": {
+     "transport": 399.0,
+     "sorting": 0.0,
+     "processing": 0.0,
+     "disposal": 79.8,
+     "total": 478.8
+    }
+   },
+   "closure": {
+    "M_gen": 73041.47,
+    "Delta": 0.0,
+    "epsilon": 0.0,
+    "balanced": true
+   },
+   "warnings": [
+    "Config 'COOPERVIDA, current shed (infrastructure lag)': source-capture capability 16551.9 t/yr exceeds facility_capacity 1550.0 t/yr - inflow above capacity will be rejected unprocessed"
+   ],
+   "name": "H4x — 2045 PMCS (cov 100%, adh 85%, eff 90%, infrastructure lag)"
+  }
+ },
+ "sensitivity": {
+  "tier_H4": {
+   "baseline_order_a": {
+    "catador_monthly": 349.5,
+    "coop_monthly": 3068.1,
+    "catador_marketed": 673.04,
+    "catador_captured_by_material": {
+     "Paper": 87.461,
+     "Other_Plastics": 169.092,
+     "Aluminium": 14.632,
+     "Steel": 227.4,
+     "Glass_Clear": 23.323,
+     "Cardboard": 209.907,
+     "LDPE": 104.954
+    },
+    "cvmr_sold": 14771.33
+   },
+   "shared_tier_a": {
+    "catador_monthly": 333.0,
+    "coop_monthly": 3068.1,
+    "catador_marketed": 641.37,
+    "catador_captured_by_material": {
+     "Paper": 87.461,
+     "Other_Plastics": 169.092,
+     "Aluminium": 14.033,
+     "Steel": 193.645,
+     "Glass_Clear": 23.323,
+     "Cardboard": 209.907,
+     "LDPE": 104.954
+    },
+    "cvmr_sold": 14803.31
+   },
+   "formal_first_a": {
+    "catador_monthly": 264.1,
+    "coop_monthly": 3068.1,
+    "catador_marketed": 548.59,
+    "catador_captured_by_material": {
+     "Paper": 87.461,
+     "Other_Plastics": 169.092,
+     "Aluminium": 2.195,
+     "Steel": 105.177,
+     "Glass_Clear": 23.323,
+     "Cardboard": 209.907,
+     "LDPE": 104.954
+    },
+    "cvmr_sold": 14896.7
+   },
+   "baseline_order_b": {
+    "catador_monthly": 545.7,
+    "coop_monthly": 3068.1,
+    "catador_marketed": 673.04,
+    "catador_captured_by_material": {
+     "Paper": 87.461,
+     "Other_Plastics": 169.092,
+     "Aluminium": 14.632,
+     "Steel": 227.4,
+     "Glass_Clear": 23.323,
+     "Cardboard": 209.907,
+     "LDPE": 104.954
+    },
+    "cvmr_sold": 14771.33
+   },
+   "shared_tier_b": {
+    "catador_monthly": 521.8,
+    "coop_monthly": 3068.1,
+    "catador_marketed": 641.37,
+    "catador_captured_by_material": {
+     "Paper": 87.461,
+     "Other_Plastics": 169.092,
+     "Aluminium": 14.033,
+     "Steel": 193.645,
+     "Glass_Clear": 23.323,
+     "Cardboard": 209.907,
+     "LDPE": 104.954
+    },
+    "cvmr_sold": 14803.31
+   },
+   "formal_first_b": {
+    "catador_monthly": 431.3,
+    "coop_monthly": 3068.1,
+    "catador_marketed": 548.59,
+    "catador_captured_by_material": {
+     "Paper": 87.461,
+     "Other_Plastics": 169.092,
+     "Aluminium": 2.195,
+     "Steel": 105.177,
+     "Glass_Clear": 23.323,
+     "Cardboard": 209.907,
+     "LDPE": 104.954
+    },
+    "cvmr_sold": 14896.7
+   }
+  },
+  "cooperative_economics": {
+   "member_draw_monthly": 3068.1,
+   "member_draw_mw": 2.02,
+   "reference_band": [
+    2000,
+    2500
+   ],
+   "benef_cost_plastic_per_t": 900.0,
+   "benef_cost_glass_per_t": 200.0,
+   "split_for_implied_rates": 0.5,
+   "by_horizon": {
+    "H1": {
+     "headcount": 80,
+     "received_tpy": 2907.2,
+     "sold_tpy": 1306.2,
+     "member_draw_monthly": 3068.1,
+     "member_draw_mw": 2.02,
+     "R_mat": 1295773.0,
+     "C_op_scaled": 927217.0,
+     "benef_cost_yr": 0.0,
+     "member_draws_yr": 2945376.0,
+     "contract_required_monthly": 214735.0,
+     "contract_breakeven_monthly": 214735.0,
+     "implied_rate_received": 443.2,
+     "implied_rate_sold": 986.4,
+     "surplus_yr": 0.0,
+     "self_financing": false
+    },
+    "H2": {
+     "headcount": 195,
+     "received_tpy": 9955.5,
+     "sold_tpy": 5966.3,
+     "member_draw_monthly": 3068.1,
+     "member_draw_mw": 2.02,
+     "R_mat": 6290430.0,
+     "C_op_scaled": 3175136.0,
+     "benef_cost_yr": 32019.0,
+     "member_draws_yr": 7179354.0,
+     "contract_required_monthly": 341340.0,
+     "contract_breakeven_monthly": 341340.0,
+     "implied_rate_received": 205.7,
+     "implied_rate_sold": 343.3,
+     "surplus_yr": 0.0,
+     "self_financing": false
+    },
+    "H3": {
+     "headcount": 258,
+     "received_tpy": 13138.2,
+     "sold_tpy": 9844.5,
+     "member_draw_monthly": 3068.1,
+     "member_draw_mw": 2.02,
+     "R_mat": 18937898.0,
+     "C_op_scaled": 4190205.0,
+     "benef_cost_yr": 4697966.0,
+     "member_draws_yr": 9498838.0,
+     "contract_required_monthly": 0.0,
+     "contract_breakeven_monthly": -45907.0,
+     "implied_rate_received": 0.0,
+     "implied_rate_sold": 0.0,
+     "surplus_yr": 550889.0,
+     "self_financing": true
+    },
+    "H4": {
+     "headcount": 325,
+     "received_tpy": 16551.9,
+     "sold_tpy": 14771.3,
+     "member_draw_monthly": 3068.1,
+     "member_draw_mw": 2.02,
+     "R_mat": 31493575.0,
+     "C_op_scaled": 5278944.0,
+     "benef_cost_yr": 7860646.0,
+     "member_draws_yr": 11965590.0,
+     "contract_required_monthly": 0.0,
+     "contract_breakeven_monthly": -532366.0,
+     "implied_rate_received": 0.0,
+     "implied_rate_sold": 0.0,
+     "surplus_yr": 6388395.0,
+     "self_financing": true
+    }
+   }
+  },
+  "contract_sizing_H4b": {
+   "draw_plan80": {
+    "contract_model": "draw",
+    "headcount": 80,
+    "coop_monthly": 3068.1,
+    "mw_ratio": 2.02,
+    "t_per_coop_month": 17.24,
+    "contract_annual": 0.0
+   },
+   "draw_bench325": {
+    "contract_model": "draw",
+    "headcount": 325,
+    "coop_monthly": 3068.1,
+    "mw_ratio": 2.02,
+    "t_per_coop_month": 4.24,
+    "contract_annual": 0.0
+   }
+  },
+  "cooperative_sensitivity": {
+   "note": "Member income is the fixed living-wage draw in every cell; the contract required and the retained surplus respond.",
+   "benef_cost_factor": {
+    "0.5x": {
+     "self_financing_from": "H3",
+     "H4_contract_monthly": 0.0,
+     "H4_surplus_yr": 10318718.0,
+     "H4_self_financing": true
+    },
+    "1x": {
+     "self_financing_from": "H3",
+     "H4_contract_monthly": 0.0,
+     "H4_surplus_yr": 6388395.0,
+     "H4_self_financing": true
+    },
+    "1.5x": {
+     "self_financing_from": "H4",
+     "H4_contract_monthly": 0.0,
+     "H4_surplus_yr": 2458072.0,
+     "H4_self_financing": true
+    }
+   },
+   "price_level": {
+    "0.6x": {
+     "self_financing_from": null,
+     "H4_contract_monthly": 517420.0,
+     "H4_surplus_yr": 0.0,
+     "H4_self_financing": false
+    },
+    "0.7x": {
+     "self_financing_from": null,
+     "H4_contract_monthly": 254973.0,
+     "H4_surplus_yr": 0.0,
+     "H4_self_financing": false
+    },
+    "0.8x": {
+     "self_financing_from": "H4",
+     "H4_contract_monthly": 0.0,
+     "H4_surplus_yr": 89680.0,
+     "H4_self_financing": true
+    },
+    "0.9x": {
+     "self_financing_from": "H4",
+     "H4_contract_monthly": 0.0,
+     "H4_surplus_yr": 3239038.0,
+     "H4_self_financing": true
+    },
+    "1x": {
+     "self_financing_from": "H3",
+     "H4_contract_monthly": 0.0,
+     "H4_surplus_yr": 6388395.0,
+     "H4_self_financing": true
+    }
+   }
+  },
+  "cooperative_absorption": {
+   "note": "Off-take is capacity-bounded; stranded output earns no sale and is landfilled at a gate fee. Unsold share grows as volume outgrows the market, re-opening the contract.",
+   "gate_fee_per_t": 100.0,
+   "h4_sold_tpy": 14771.3,
+   "h4_full_absorption_surplus_yr": 6388395.0,
+   "self_financing_absorbed_share_threshold": 0.85,
+   "ceilings_tpy": {
+    "full": null,
+    "A_2036": 9844.5,
+    "A_2030": 5966.3
+   },
+   "contract_trajectory": {
+    "full": {
+     "H1": {
+      "contract_monthly": 214735.0,
+      "unsold_share": 0.0
+     },
+     "H2": {
+      "contract_monthly": 341340.0,
+      "unsold_share": 0.0
+     },
+     "H3": {
+      "contract_monthly": 0.0,
+      "unsold_share": 0.0
+     },
+     "H4": {
+      "contract_monthly": 0.0,
+      "unsold_share": 0.0
+     }
+    },
+    "A_2036": {
+     "H1": {
+      "contract_monthly": 214735.0,
+      "unsold_share": 0.0
+     },
+     "H2": {
+      "contract_monthly": 341340.0,
+      "unsold_share": 0.0
+     },
+     "H3": {
+      "contract_monthly": 0.0,
+      "unsold_share": 0.0
+     },
+     "H4": {
+      "contract_monthly": 384060.0,
+      "unsold_share": 0.334
+     }
+    },
+    "A_2030": {
+     "H1": {
+      "contract_monthly": 214735.0,
+      "unsold_share": 0.0
+     },
+     "H2": {
+      "contract_monthly": 341340.0,
+      "unsold_share": 0.0
+     },
+     "H3": {
+      "contract_monthly": 608115.0,
+      "unsold_share": 0.394
+     },
+     "H4": {
+      "contract_monthly": 1105416.0,
+      "unsold_share": 0.596
+     }
+    }
+   },
+   "h4_cross_section": {
+    "0.40": {
+     "h4_balance_yr": -13394001.0,
+     "h4_contract_monthly": 1116167.0,
+     "self_financing": false
+    },
+    "0.45": {
+     "h4_balance_yr": -11745463.0,
+     "h4_contract_monthly": 978789.0,
+     "self_financing": false
+    },
+    "0.50": {
+     "h4_balance_yr": -10096924.0,
+     "h4_contract_monthly": 841410.0,
+     "self_financing": false
+    },
+    "0.55": {
+     "h4_balance_yr": -8448385.0,
+     "h4_contract_monthly": 704032.0,
+     "self_financing": false
+    },
+    "0.60": {
+     "h4_balance_yr": -6799847.0,
+     "h4_contract_monthly": 566654.0,
+     "self_financing": false
+    },
+    "0.65": {
+     "h4_balance_yr": -5151308.0,
+     "h4_contract_monthly": 429276.0,
+     "self_financing": false
+    },
+    "0.70": {
+     "h4_balance_yr": -3502770.0,
+     "h4_contract_monthly": 291897.0,
+     "self_financing": false
+    },
+    "0.75": {
+     "h4_balance_yr": -1854231.0,
+     "h4_contract_monthly": 154519.0,
+     "self_financing": false
+    },
+    "0.80": {
+     "h4_balance_yr": -205692.0,
+     "h4_contract_monthly": 17141.0,
+     "self_financing": false
+    },
+    "0.85": {
+     "h4_balance_yr": 1442846.0,
+     "h4_contract_monthly": 0.0,
+     "self_financing": true
+    },
+    "0.90": {
+     "h4_balance_yr": 3091385.0,
+     "h4_contract_monthly": 0.0,
+     "self_financing": true
+    },
+    "0.95": {
+     "h4_balance_yr": 4739923.0,
+     "h4_contract_monthly": 0.0,
+     "self_financing": true
+    },
+    "1.00": {
+     "h4_balance_yr": 6388395.0,
+     "h4_contract_monthly": 0.0,
+     "self_financing": true
+    }
+   }
+  },
+  "headcount_pickers_H4": {
+   "n75_a": {
+    "pickers": 75,
+    "variant": "a",
+    "picker_monthly": 384.0,
+    "picker_mw": 0.253,
+    "captured_tpy": 425.7,
+    "marketed_tpy": 343.5,
+    "marketed_per_picker_month": 0.382,
+    "desk_purchase_value": 0,
+    "pes_budget": 0,
+    "pes_lambda": 0.0,
+    "system_sold_tpy": 15220.66,
+    "system_recovery_pct": 20.84
+   },
+   "n75_b": {
+    "pickers": 75,
+    "variant": "b",
+    "picker_monthly": 594.8,
+    "picker_mw": 0.392,
+    "captured_tpy": 425.7,
+    "marketed_tpy": 343.5,
+    "marketed_per_picker_month": 0.382,
+    "desk_purchase_value": 384928.0,
+    "pes_budget": 153971.0,
+    "pes_lambda": 448.3,
+    "system_sold_tpy": 15220.66,
+    "system_recovery_pct": 20.84
+   },
+   "n150_a": {
+    "pickers": 150,
+    "variant": "a",
+    "picker_monthly": 349.5,
+    "picker_mw": 0.23,
+    "captured_tpy": 836.77,
+    "marketed_tpy": 673.0,
+    "marketed_per_picker_month": 0.374,
+    "desk_purchase_value": 0,
+    "pes_budget": 0,
+    "pes_lambda": 0.0,
+    "system_sold_tpy": 15444.37,
+    "system_recovery_pct": 21.14
+   },
+   "n150_b": {
+    "pickers": 150,
+    "variant": "b",
+    "picker_monthly": 545.7,
+    "picker_mw": 0.359,
+    "captured_tpy": 836.77,
+    "marketed_tpy": 673.0,
+    "marketed_per_picker_month": 0.374,
+    "desk_purchase_value": 704206.0,
+    "pes_budget": 281682.0,
+    "pes_lambda": 418.5,
+    "system_sold_tpy": 15444.37,
+    "system_recovery_pct": 21.14
+   },
+   "n300_a": {
+    "pickers": 300,
+    "variant": "a",
+    "picker_monthly": 332.3,
+    "picker_mw": 0.219,
+    "captured_tpy": 1658.91,
+    "marketed_tpy": 1332.2,
+    "marketed_per_picker_month": 0.37,
+    "desk_purchase_value": 0,
+    "pes_budget": 0,
+    "pes_lambda": 0.0,
+    "system_sold_tpy": 15891.79,
+    "system_recovery_pct": 21.76
+   },
+   "n300_b": {
+    "pickers": 300,
+    "variant": "b",
+    "picker_monthly": 521.2,
+    "picker_mw": 0.343,
+    "captured_tpy": 1658.91,
+    "marketed_tpy": 1332.2,
+    "marketed_per_picker_month": 0.37,
+    "desk_purchase_value": 1342761.0,
+    "pes_budget": 537105.0,
+    "pes_lambda": 403.2,
+    "system_sold_tpy": 15891.79,
+    "system_recovery_pct": 21.76
+   },
+   "n600_a": {
+    "pickers": 600,
+    "variant": "a",
+    "picker_monthly": 300.4,
+    "picker_mw": 0.198,
+    "captured_tpy": 3094.76,
+    "marketed_tpy": 2458.4,
+    "marketed_per_picker_month": 0.341,
+    "desk_purchase_value": 0,
+    "pes_budget": 0,
+    "pes_lambda": 0.0,
+    "system_sold_tpy": 16554.35,
+    "system_recovery_pct": 22.66
+   },
+   "n600_b": {
+    "pickers": 600,
+    "variant": "b",
+    "picker_monthly": 476.4,
+    "picker_mw": 0.314,
+    "captured_tpy": 3094.76,
+    "marketed_tpy": 2458.4,
+    "marketed_per_picker_month": 0.341,
+    "desk_purchase_value": 2452780.0,
+    "pes_budget": 981112.0,
+    "pes_lambda": 399.1,
+    "system_sold_tpy": 16554.35,
+    "system_recovery_pct": 22.66
+   },
+   "n1671_a": {
+    "pickers": 1671,
+    "variant": "a",
+    "picker_monthly": 244.9,
+    "picker_mw": 0.161,
+    "captured_tpy": 7341.18,
+    "marketed_tpy": 5668.4,
+    "marketed_per_picker_month": 0.283,
+    "desk_purchase_value": 0,
+    "pes_budget": 0,
+    "pes_lambda": 0.0,
+    "system_sold_tpy": 16451.43,
+    "system_recovery_pct": 22.52
+   },
+   "n1671_b": {
+    "pickers": 1671,
+    "variant": "b",
+    "picker_monthly": 398.5,
+    "picker_mw": 0.263,
+    "captured_tpy": 7341.18,
+    "marketed_tpy": 5668.4,
+    "marketed_per_picker_month": 0.283,
+    "desk_purchase_value": 5710394.0,
+    "pes_budget": 2284158.0,
+    "pes_lambda": 403.0,
+    "system_sold_tpy": 16451.43,
+    "system_recovery_pct": 22.52
+   }
+  },
+  "fair_remuneration_H4": {
+   "min_wage": 1518.0,
+   "pickers": 150,
+   "baseline_b_monthly": 546.0,
+   "baseline_b_mw": 0.359,
+   "baseline_b_sales": 389.0,
+   "baseline_b_pes": 156.0,
+   "baseline_b_municipal_pes_cost_yr": 281682.0,
+   "pes_floor": {
+    "income_sales_only": 389.0,
+    "lambda_mw": 3018.8,
+    "municipal_pes_cost_yr": 2031794.0,
+    "sales_share": 0.256,
+    "pes_share": 0.744
+   },
+   "productivity_path": {
+    "q_scale": 2.958,
+    "marketed_per_picker_month": 1.091,
+    "captured_per_picker_month": 1.359,
+    "pes_lambda_plan40": 398.1,
+    "income_check": 1518.0,
+    "income_sales_component": 1084.0,
+    "pes_component": 434.0,
+    "municipal_pes_cost_yr": 781714.0,
+    "today_marketed_per_picker_month": 0.374,
+    "benchmark_cooperviva_collected_pp_month": 4.25
+   },
+   "mixed_path": {
+    "q_scale": 2.71,
+    "marketed_per_picker_month": 1.0,
+    "income_sales_component": 996.0,
+    "pes_component": 522.0,
+    "lambda_resid": 522.2,
+    "municipal_pes_cost_yr": 940018.0,
+    "pes_share": 0.344
+   },
+   "salaried": {
+    "headcount": 150,
+    "wage_bill_yr": 2732400.0,
+    "material_revenue_yr": 1001214.0,
+    "municipal_cost_yr": 1731186.0,
+    "revenue_covers_share": 0.366
+   }
+  },
+  "mc_prices": {
+   "B1": {
+    "catador_monthly": {
+     "p05": 310.8,
+     "p25": 332.1,
+     "p50": 351.1,
+     "p75": 369.6,
+     "p95": 392.7
+    },
+    "coop_monthly": {
+     "p05": 2974.0,
+     "p25": 3022.8,
+     "p50": 3074.6,
+     "p75": 3124.4,
+     "p95": 3173.5
+    }
+   },
+   "H1a": {
+    "catador_monthly": {
+     "p05": 310.7,
+     "p25": 332.0,
+     "p50": 351.1,
+     "p75": 369.6,
+     "p95": 392.7
+    },
+    "coop_monthly": {
+     "p05": 3068.1,
+     "p25": 3068.1,
+     "p50": 3068.1,
+     "p75": 3068.1,
+     "p95": 3068.1
+    }
+   },
+   "H1b": {
+    "catador_monthly": {
+     "p05": 545.9,
+     "p25": 554.7,
+     "p50": 564.2,
+     "p75": 576.1,
+     "p95": 595.0
+    },
+    "coop_monthly": {
+     "p05": 3068.1,
+     "p25": 3068.1,
+     "p50": 3068.1,
+     "p75": 3068.1,
+     "p95": 3068.1
+    }
+   },
+   "H2a": {
+    "catador_monthly": {
+     "p05": 310.9,
+     "p25": 332.3,
+     "p50": 351.3,
+     "p75": 369.8,
+     "p95": 392.9
+    },
+    "coop_monthly": {
+     "p05": 3068.1,
+     "p25": 3068.1,
+     "p50": 3068.1,
+     "p75": 3068.1,
+     "p95": 3068.1
+    }
+   },
+   "H2b": {
+    "catador_monthly": {
+     "p05": 546.3,
+     "p25": 555.1,
+     "p50": 564.5,
+     "p75": 576.4,
+     "p95": 595.4
+    },
+    "coop_monthly": {
+     "p05": 3068.1,
+     "p25": 3068.1,
+     "p50": 3068.1,
+     "p75": 3068.1,
+     "p95": 3068.1
+    }
+   },
+   "H3a": {
+    "catador_monthly": {
+     "p05": 311.1,
+     "p25": 332.5,
+     "p50": 351.5,
+     "p75": 370.0,
+     "p95": 393.1
+    },
+    "coop_monthly": {
+     "p05": 3068.1,
+     "p25": 3068.1,
+     "p50": 3068.1,
+     "p75": 3068.1,
+     "p95": 3068.1
+    }
+   },
+   "H3b": {
+    "catador_monthly": {
+     "p05": 546.5,
+     "p25": 555.3,
+     "p50": 564.8,
+     "p75": 576.7,
+     "p95": 595.6
+    },
+    "coop_monthly": {
+     "p05": 3068.1,
+     "p25": 3068.1,
+     "p50": 3068.1,
+     "p75": 3068.1,
+     "p95": 3068.1
+    }
+   },
+   "H4a": {
+    "catador_monthly": {
+     "p05": 310.9,
+     "p25": 332.2,
+     "p50": 351.2,
+     "p75": 369.7,
+     "p95": 392.9
+    },
+    "coop_monthly": {
+     "p05": 3068.1,
+     "p25": 3068.1,
+     "p50": 3068.1,
+     "p75": 3068.1,
+     "p95": 3068.1
+    }
+   },
+   "H4b": {
+    "catador_monthly": {
+     "p05": 546.2,
+     "p25": 555.0,
+     "p50": 564.4,
+     "p75": 576.3,
+     "p95": 595.3
+    },
+    "coop_monthly": {
+     "p05": 3068.1,
+     "p25": 3068.1,
+     "p50": 3068.1,
+     "p75": 3068.1,
+     "p95": 3068.1
+    }
+   }
+  }
+ }
+}
