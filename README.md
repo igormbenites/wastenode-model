@@ -1,61 +1,111 @@
-# WasteNODE model
+# WasteNODE
 
-**A configuration-based, mass-conserving framework for modelling coexisting
-recovery systems in municipal solid waste management**
+**Waste Network for Optimization, Decision-making, and Equity**
+
+A configuration-based, mass-conserving model of municipal solid waste systems
+in which formal and informal recovery coexist.
 
 [![tests](https://github.com/igormbenites/wastenode-model/actions/workflows/tests.yml/badge.svg)](https://github.com/igormbenites/wastenode-model/actions/workflows/tests.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 
-Municipal solid waste systems in many cities operate through the coexistence
-of municipal and contracted services, waste-picker organisations, autonomous
-collectors, and intermediary markets. Planning models usually represent only
-the service operated by the municipality and its contractors. They overstate
-the formal stream, misattribute environmental outcomes, and leave waste-picker
-income out of the analysis.
+Across much of the world, municipal recycling relies on formal services,
+waste-picker organisations, autonomous collectors, and intermediary markets
+operating on the same urban waste stream. The quantitative tools used to size
+facilities, project finances, and assess climate benefits usually model the
+formal service in isolation. This distorts the mass balance, misattributes
+environmental benefits, and hides the economic arrangements that sustain
+recovery and the livelihoods that depend on it.
 
-WasteNODE (Waste Network for Optimization, Decision-making, and Equity)
-represents each recovery arrangement, from the autonomous waste picker to the
-formal enterprise, as a configuration defined by its attributes. Material
-enters a configuration by source capture, operational delivery, or commercial
-transfer. Acquisition, processing, trade, markets, income, environmental
-attribution, and mass-balance closure are then resolved from one shared
-material-flow ledger, so technical, economic, social, and environmental
-outcomes are computed together and every flow can be traced to its origin.
+WasteNODE represents these coexisting systems within a single account. Every
+recovery arrangement, from an autonomous waste picker to a mechanised sorting
+facility, is a configuration defined by independent physical, organisational,
+labour, and market attributes. Competition for material before formal
+collection, formal delivery, commercial trade between actors, market sales,
+and worker income rules are resolved inside one flow network. Technical,
+economic, social, and environmental outcomes, including origin-traced
+greenhouse-gas accounting, all derive from one verified, mass-conserving
+ledger.
 
-This repository is the reference implementation of the framework presented in
-the article *Modelling coexisting recovery systems in municipal solid waste
-management: a configuration-based mass-flow framework* (Benites, Goulart
-Coelho, Rodrigues Costa de Castro, Corrêa, and Schalch), submitted to
-*Resources, Conservation and Recycling*. It contains the model engine, the
-São Carlos validation case, the scripts that reproduce every number reported
-in the article, and the complete model formulation.
+This repository contains the WasteNODE computation engine, an open-source
+Python library, together with its verification suite, its validation cases,
+and a reference application to the selective-collection plan of São Carlos,
+Brazil. The engine is case-agnostic. A municipal system enters as an input
+file, so the model applies to any city where formal and informal circuits
+share the same waste stream. An interactive web implementation, in which a
+system is built on a visual canvas and simulated with this engine, is
+available at **[wastenode.onrender.com](https://wastenode.onrender.com/#/)**.
 
-The framework can also be used without installing anything through its web
-implementation at **[wastenode.onrender.com](https://wastenode.onrender.com/#/)**,
-where a system can be assembled on a visual canvas and simulated with the same
-engine. The first visit after a period of inactivity can take up to a minute
-while the service starts.
+## How the model works
 
-## What the engine computes
+### Configurations
 
-For a municipal system described as a set of source streams and recovery
-configurations, a single run returns
+Each recovery arrangement is a configuration described by seven attributes.
+The attributes act as selector keys, so each choice activates the equations
+that apply to that arrangement. Because sorting capability is kept separate
+from ownership and payment rules, the same infrastructure can be evaluated
+under contrasting governance and wage structures.
 
-- the physical balance of the system: generated, captured, recovered, sold,
-  rejected, disposed, and lost mass, by material and by configuration;
-- the traced origin of every recovered tonne through sorting and trade;
-- revenue, costs, contracts, and net result of each configuration;
-- headcounts and monthly incomes by role, under the payment rule of each
-  configuration;
-- greenhouse-gas attribution in five channels, credited on recovered mass that
-  is sold, with a parallel operational inventory;
-- the mass-balance closure residual, which every scenario must close to
-  machine precision.
+| Attribute | Options |
+| --- | --- |
+| Organisation form | autonomous worker, informal collective, formal cooperative, formal association, public or private enterprise |
+| Facility type | public space without a fixed facility, receiving yard, shed, industrial plant |
+| Capability level | no processing, manual sorting, semi-mechanised, fully mechanised |
+| Acquisition mode | source capture, operational delivery, commercial transfer, and their combinations |
+| Payment rule | direct sale, equal share, weighted share, salary, mixed |
+| Labour arrangement | informal, cooperative, contracted, formal wage, mixed |
+| Buyer access | industry, middlemen, scrap yards, municipal buyers, other |
 
-## Requirements and installation
+### Acquisition, processing, and markets
 
-Python 3.11 or later. To run the examples and the tests from a clone:
+Material reaches a configuration by three routes. Source capture intercepts
+material before formal collection, with access tiers that resolve the
+competition between collectors. Operational delivery receives material from
+the formal collection system. Commercial transfer buys material from another
+configuration. Each configuration then recovers material within its capacity,
+routes rejects to disposal, and sells to its buyer channels at the prices it
+can realise, with optional fair-price floors.
+
+### One ledger, four outcome layers
+
+Every mass flow the engine computes is appended to a flow ledger, together
+with its accounting stage, source, actor, material, destination, price, traced
+origin, and the equation that produced it. All results are read from this
+ledger.
+
+- **Physical balance and traceability.** Generated, captured, delivered,
+  recovered, sold, rejected, disposed, and lost mass, by material and by
+  configuration, with the origin of every recovered tonne carried through
+  sorting and trade.
+- **Economics and markets.** Revenue from material sales, municipal service
+  contracts, payments for environmental services, and other income, against
+  operating costs, giving the net result of each configuration.
+- **Social outcomes.** Headcounts and monthly incomes by role and labour
+  status, compared with the minimum wage, under the payment rule of each
+  configuration.
+- **Environment.** Greenhouse-gas mitigation attributed in five channels on
+  recovered mass that is sold, kept separate from the operational footprint
+  of the system itself (fuel and energy).
+
+Mass-balance closure is an output of every run. The closure check reads the
+same ledger rows and verifies that every generated tonne reached exactly one
+terminal state.
+
+### What it can be used for
+
+- Evaluating infrastructure investment and social-inclusion policy together.
+- Testing fair-price floors for recovered materials against worker income.
+- Sizing payments for environmental services from the avoided emissions
+  attributed to each actor.
+- Comparing the financial viability of recovery arrangements, and the service
+  contracts they need.
+- Comparing baseline, planned, and stress scenarios on the same mass basis.
+  Runs are fast and deterministic, so scenario sets, sensitivity analyses, and
+  Monte Carlo price uncertainty can be scripted around the engine.
+
+## Installation
+
+WasteNODE requires Python 3.11 or later.
 
 ```
 git clone https://github.com/igormbenites/wastenode-model.git
@@ -63,163 +113,171 @@ cd wastenode-model
 pip install -r requirements.txt
 ```
 
-`requirements.txt` pins the versions with which the reported results were
-produced. To use the engine as a library in another project, install the
-package itself:
-
-```
-pip install .
-```
-
-which exposes the entry point directly:
-
-```python
-from engine.schema import Source, Configuration, GlobalMarketParams
-from engine.orchestrator import run_simulation
-
-result = run_simulation(sources, configs, global_params)
-```
-
-`sources`, `configs`, and `global_params` are the objects defined in
-`engine/schema.py`. `examples/run_scenario.py` shows how a JSON case file is
-read into them (`build_payload`) and can be used as a template for a new
-application.
+To use the engine as a library in another project, install the package with
+`pip install .` from the repository root.
 
 ## Quick start
 
-Run the commands from the repository root.
-
-Run the test suite:
-
-```
-python -m pytest -q
-```
-
-Reproduce the São Carlos baseline (Case 1):
+Run a scenario file from the command line:
 
 ```
 python examples/run_scenario.py examples/sao_carlos_case1_municipal_msw.json
 ```
 
-This prints the physical summary, the collected and sold mass of each actor,
-the economics, and the mass-balance residual. The autonomous waste pickers
-reproduce 673.0 t sold and the COOPERVIDA cooperative reproduces 323.4 t sold,
-with the system in exact balance. The selective-collection subsystem (Case 2)
-runs the same way with `examples/sao_carlos_case2_selective_collection.json`.
+The runner prints the physical summary, the collected and sold mass of each
+actor, the economics, the income of each role, and the mass-balance closure.
 
-Run the controlled verification case (88 closed-form checks):
+Run the same scenario from Python:
+
+```python
+import json
+
+from examples.run_scenario import build_payload
+from engine.orchestrator import run_simulation
+
+with open("examples/sao_carlos_case1_municipal_msw.json", encoding="utf-8") as fh:
+    scenario = json.load(fh)
+
+sources, configs, global_params = build_payload(scenario)
+result = run_simulation(sources, configs, global_params)
+
+result["summaries"]["closure"]["is_balanced"]   # True
+result["physical"]                              # the flow ledger, one record per flow
+```
+
+`result["summaries"]` holds the physical, economic, social, environmental,
+and closure results. Each ledger record names the equation that produced it
+(for example `Eq7.1`).
+
+## Describing a system
+
+A scenario file is a plain JSON document with a name, a description, the
+global parameters (the reference minimum wage and any fair-price floors), and
+a network of nodes and edges.
+
+- **Source nodes** define generation (population and per-capita rate, or a
+  fixed tonnage), composition, contamination, collection coverage, and
+  collection efficiency.
+- **Configuration nodes** define a recovery arrangement through its seven
+  attributes, together with its capacity, workforce and roles, selectivity,
+  recovery rates, costs, contracts, and the share of each material it sells to
+  each buyer and at what price.
+- **Buyer nodes** define the buyers in the market and their class.
+- **Disposal nodes** define where formally collected waste and rejected or
+  unsold material end up, such as a sanitary landfill or composting.
+
+Edges connect sources, configurations, buyers, and disposal sites along the
+paths that material can follow. Every parameter is defined and bounded in
+`engine/schema.py`, and the model checks the whole document before computing,
+so an incomplete or inconsistent case fails with a clear message. The
+São Carlos case files in `examples/` are complete, documented examples to
+start from. [`examples/README.md`](examples/README.md) describes each file.
+
+## Verification and validation
+
+- **Automated tests.** The test suite exercises each stage of the formulation
+  and is labelled with the equations it covers.
+
+  ```
+  python -m pytest -q
+  ```
+
+- **Controlled verification case.** A synthetic system that activates every
+  mechanism of the engine, in which 88 outputs are compared with values
+  derived by hand from the equations.
+
+  ```
+  python examples/verify_controlled_case.py
+  ```
+
+- **Empirical validation.** The São Carlos cases reproduce the flows observed
+  in 2024. The selective-collection cooperative sells 328.5 t of the 1,064.8 t
+  it collects, and in the full municipal system the autonomous waste pickers
+  sell 673.0 t alongside it, with the system in exact mass balance.
+
+## Reference application
+
+[`applications/sao_carlos_plan/`](applications/sao_carlos_plan/) applies the
+model to the 20-year selective-collection plan of São Carlos, Brazil, from
+the 2024 baseline to the 2045 horizon. It is the application presented in the
+article cited below, and it shows how the engine is scripted for scenario
+sets, sensitivity analysis, and Monte Carlo price uncertainty. Every scenario
+of the set is also provided as a scenario file that runs on its own.
 
 ```
-python examples/verify_controlled_case.py
+python applications/sao_carlos_plan/build_scenarios.py
 ```
 
-## Reproducing the article
+## Documentation
 
-```
-python reproducibility/build_scenarios.py
-```
+[`docs/Complete_Model_Formulation.pdf`](docs/Complete_Model_Formulation.pdf)
+states the whole model. It gives the sets and accounting states, the
+parameter registry, the acquisition, processing, economics, social,
+environment, and closure equations, the emission-factor tables, and the
+mapping from each symbol to its implementation. Comments throughout the engine carry equation
+tags such as `Eq 8.5` or `Chapter 11`, which follow the numbering of that
+document.
 
-This regenerates `reproducibility/results.json`, the record of the engine
-outputs for every scenario in the article. The set comprises the 2024
-formal-only representation (B0), the calibrated coexistence baseline (B1), the
-four horizons of the São Carlos selective-collection plan from 2028 to 2045
-(H1 to H4, each with and without the plan's inclusion measures), and the
-access-order, headcount, price-volatility, and market-absorption sensitivity
-blocks. The script's header lists every scenario and its parameters. Each
-entry holds the physical, economic, income, and attribution results of one
-run. Every value
-reported in the article and its Supplementary Material corresponds to an entry
-in this file, so any number in the paper can be checked against a fresh run.
-
-The Monte Carlo price-volatility block uses a fixed random seed, so the run is
-deterministic. A faster run with fewer draws is available with `--mc N`; the
-reported results use the default of 500 draws. The full run takes under a
-minute on a laptop.
-
-## Repository layout
+## Repository structure
 
 ```
 wastenode-model/
-├── engine/             The model engine
-│   ├── schema.py           Configuration, source, and parameter definitions
-│   ├── registry.py         Two-tier material registry (factors and properties)
-│   ├── acquisition.py      Source capture, delivery, and commercial transfer
-│   ├── processing.py       Recovery, capacity, traced origin, and markets
-│   ├── economics.py        Revenue, costs, trade, and income formation
-│   ├── environment.py      Five-channel GHG attribution and operational inventory
-│   ├── social.py           Role-resolved headcounts and incomes
-│   ├── ledger.py           Traced-origin flow ledger
-│   ├── closure.py          Mass-balance closure
-│   ├── orchestrator.py     End-to-end entry point (run_simulation)
-│   ├── validators.py       Input consistency checks
-│   └── math_utils.py       Shared numerical helpers and tolerances
-├── examples/           Validation case files and a command-line runner
-│   ├── sao_carlos_case1_municipal_msw.json          Full municipal baseline
-│   ├── sao_carlos_case2_selective_collection.json   Selective-collection subsystem
-│   ├── controlled_verification_case.json            Closed-form verification case
-│   ├── recycling_prices_brazil.json / .csv          Documented reference prices
-│   ├── run_scenario.py                              Generic scenario runner
-│   └── verify_controlled_case.py                    Closed-form verification
-├── reproducibility/    Scenario-construction script and its outputs
-│   ├── build_scenarios.py      Builds the reported scenario set
-│   ├── results.json            Engine outputs for every scenario
-│   └── controlled_results.json Saved outputs of the verification case
-├── docs/
-│   └── Complete_Model_Formulation.pdf   Equations, parameter registry, symbol map
-└── tests/              Automated test suite
+├── engine/                 The WasteNODE engine (Python package)
+│   ├── schema.py               Inputs: sources, configurations, parameters
+│   ├── registry.py             Material registry and emission factors
+│   ├── acquisition.py          Source capture, delivery, commercial transfer
+│   ├── processing.py           Recovery, capacity, traced origin, markets
+│   ├── economics.py            Revenue, costs, contracts, income formation
+│   ├── social.py               Headcounts and incomes by role
+│   ├── environment.py          Greenhouse-gas attribution and footprint
+│   ├── ledger.py               Flow ledger
+│   ├── closure.py              Mass-balance closure
+│   ├── validators.py           Whole-scenario consistency checks
+│   ├── orchestrator.py         Entry point (run_simulation)
+│   └── math_utils.py           Numerical helpers and tolerances
+├── examples/               Case files, reference prices, runner, verification
+├── applications/
+│   └── sao_carlos_plan/        Reference application (scenario set and results)
+├── docs/                   Complete Model Formulation
+└── tests/                  Automated test suite
 ```
 
-## Model formulation and equation references
+## Citing WasteNODE
 
-`docs/Complete_Model_Formulation.pdf` is the supplement of the article that
-states the whole formulation: the sets and accounting states, the parameter
-registry, the acquisition, processing, economics, social, environment, and
-closure equations, the emission-factor tables, and the mapping from each symbol
-to its implementation.
-
-Inline comments throughout the engine carry tags such as `Eq 8.5` or
-`Chapter 11`, which follow the numbering of that document. Every computed flow
-is written to the ledger together with the equation that produced it, so a
-result can always be traced back to its formulation step.
-
-## Data and validation
-
-- The São Carlos case files are parameterised from the public planning
-  documents of the São Carlos selective-collection plan. The parameters are
-  documented at source in the case files and in the article's Supplementary
-  Material, and those that could not be observed directly are marked there as
-  completion assumptions.
-- The reference prices are documented national and São Paulo State values.
-  Replace them with local quotes before drawing economic conclusions for a
-  specific municipality.
-- `reproducibility/results.json` is the machine-readable record of the
-  reported results. This repository releases the model and the scenario
-  computation; the plotting code that renders the article's figures from those
-  values is outside the scope of the engine release.
-
-## Citation
-
-If you use this model, please cite the article and the software release.
-`CITATION.cff` holds the metadata, and GitHub offers it in APA and BibTeX
-through *Cite this repository*.
+If you use WasteNODE, please cite the article that presents the model and the
+software release. The software metadata are in [`CITATION.cff`](CITATION.cff),
+which GitHub also exports to APA and BibTeX through *Cite this repository*.
 
 > Benites, I.M., Goulart Coelho, L.M., Rodrigues Costa de Castro, A.M.,
-> Corrêa, N.A., Schalch, V. Modelling coexisting recovery systems in municipal
-> solid waste management: a configuration-based mass-flow framework. Submitted
-> to *Resources, Conservation and Recycling*.
+> Corrêa, N.A., Schalch, V. Modelling coexisting recovery systems in
+> municipal solid waste management: a configuration-based mass-flow
+> framework. Submitted to *Resources, Conservation and Recycling*.
 
-## Contact and contributions
+## Background
+
+WasteNODE was developed in the doctoral research of Igor Matheus Benites at
+the São Carlos School of Engineering, University of São Paulo (EESC-USP),
+for the degree of Doctor of Science in Hydraulic Engineering and Sanitation.
+The research was supervised by Prof. Nivaldo Aparecido Corrêa and
+co-supervised by Prof. Valdir Schalch, and included a research stay at the
+Technical University of Denmark (DTU) under the supervision of Prof. Lineker
+Max Goulart Coelho. The thesis, *Mathematical modelling and policy tools for
+socially inclusive solid waste management: the WasteNODE framework* (2026),
+places the model alongside a critical review of how waste-management models
+treat the social dimension, empirical analyses of Brazilian material recovery
+facilities, and a tool for estimating charges for waste-management services.
+
+## Contributing
 
 Questions, bug reports, and applications to other municipalities are welcome
-through the issue tracker. See `CONTRIBUTING.md` before proposing a change to
-the formulation. Corresponding author: Igor Matheus Benites, University of
-São Paulo (imbenites@usp.br).
+through the issue tracker. [`CONTRIBUTING.md`](CONTRIBUTING.md) describes how
+to propose a change. Contact: Igor Matheus Benites (imbenites@usp.br).
 
 ## Acknowledgements
 
-This study was financed in part by the Coordenação de Aperfeiçoamento de
+This work was financed in part by the Coordenação de Aperfeiçoamento de
 Pessoal de Nível Superior, Brasil (CAPES), Finance Code 001.
 
 ## License
 
-Released under the Apache License 2.0. See `LICENSE`.
+WasteNODE is released under the [Apache License 2.0](LICENSE).

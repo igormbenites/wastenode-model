@@ -6,11 +6,13 @@ converts it into the engine objects, runs the simulation, and prints a
 validation-oriented report: physical summary, per-actor collected and sold
 mass, economics, and mass-balance closure.
 
-Usage (from the code root):
-    python examples/run_scenario.py examples/<scenario>.json
+Usage (from the repository root):
+    python examples/run_scenario.py <scenario>.json
 
-The runner is case-agnostic: it works for any scenario file that conforms to
-the node/edge schema. It is a data-loading utility, not part of the engine.
+The runner is case-agnostic and works for any scenario file that conforms to
+the node/edge schema. It is a data-loading utility that sits outside the
+engine package; build_payload() can be reused to read scenario files in other
+scripts.
 """
 from __future__ import annotations
 

@@ -2,18 +2,18 @@
 Closed-form verification of the controlled synthetic case.
 
 Every quantity the engine produces for examples/controlled_verification_case.json
-is derived here analytically, equation by equation, from the chapter formulas
-and the Tier-1 registry constants. The script runs the engine, compares each
-engine output against its closed-form value, prints the comparison table, and
-exits non-zero on any mismatch. tests/test_controlled_case.py wraps the same
-check as a pytest.
+is derived here analytically, equation by equation, from the equations of the
+Complete Model Formulation (docs/) and the Tier-1 registry constants. The
+script runs the engine, compares each engine output against its closed-form
+value, prints the comparison table, and exits non-zero on any mismatch.
+tests/test_controlled_case.py wraps the same check as a pytest.
 
 Usage (from the repository root):
     python examples/verify_controlled_case.py
 
-Optionally writes the engine-vs-analytic table as JSON (for the Supplementary
-Material build):
-    python examples/verify_controlled_case.py --json paper/scenarios/controlled_results.json
+Optionally writes the closed-form values, the closure, and the warnings of the
+run as JSON:
+    python examples/verify_controlled_case.py --json controlled_results.json
 
 -------------------------------------------------------------------------------
 Analytic derivation (all t/yr, R$/yr, tCO2e/yr)

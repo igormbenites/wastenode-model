@@ -38,22 +38,33 @@ the expanding formal system crowds the pickers out of street access, is an
 exclusion outcome rather than a physical consequence of expansion; it is
 quantified in the access-order sensitivity below.
 
-Sensitivity blocks:
-  tier_H4      street-access ordering at 2045 (baseline order / shared
-               tier / exclusionary formal-first) for both variants
-  headcount_H4 plan sizing (80 cooperados) vs reference-cooperative
-               productivity (Cooperviva 4.25 t/cooperado-month)
-  mc_prices    price volatility: n=500 draws within the documented price
-               bands (examples/recycling_prices_brazil.json), channel
-               structure preserved; F.2 reference table held fixed.
+Sensitivity blocks (keys of results.json["sensitivity"]):
+  tier_H4                 street-access ordering at 2045 (baseline order,
+                          shared tier, exclusionary formal-first) for both
+                          variants
+  cooperative_economics   member draw, beneficiation costs, and the break-even
+                          service contract of the cooperative by horizon
+  contract_sizing_H4b     plan sizing (80 cooperados) vs reference-cooperative
+                          productivity (Cooperviva 4.25 t/cooperado-month)
+  cooperative_sensitivity cooperative economics under price and beneficiation
+                          cost variations
   cooperative_absorption  cooperative off-take (market-absorption) risk: a
-               capacity-bounded market strands a growing share of the scaled
-               output, re-opening the service contract.
+                          capacity-bounded market strands a growing share of
+                          the scaled output, re-opening the service contract
+  headcount_pickers_H4    number of autonomous waste pickers at 2045
+  fair_remuneration_H4    routes to a minimum-wage income for waste pickers
+  mc_prices               price volatility: n=500 draws within the documented
+                          price bands (examples/recycling_prices_brazil.json),
+                          channel structure preserved; F.2 reference table
+                          held fixed
 
-Output: reproducibility/results.json
+Outputs (written next to this script):
+  results.json  engine outputs of every scenario and sensitivity block
+  scenarios/    each scenario of the set as a scenario document, which can be
+                run on its own with examples/run_scenario.py
 
-Run from the model root:
-    python reproducibility/build_scenarios.py [--mc N]
+Run from the repository root:
+    python applications/sao_carlos_plan/build_scenarios.py [--mc N]
 """
 from __future__ import annotations
 
@@ -64,15 +75,17 @@ import random
 import sys
 from collections import defaultdict
 
-# reproducibility/ sits directly under the model root (one level up).
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+# applications/sao_carlos_plan/ sits two levels below the repository root.
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, ROOT)
 
 from examples.run_scenario import build_payload          # noqa: E402
 from engine.orchestrator import run_simulation            # noqa: E402
 
 CASE1 = os.path.join(ROOT, "examples", "sao_carlos_case1_municipal_msw.json")
-OUT = os.path.join(os.path.dirname(__file__), "results.json")
+OUT = os.path.join(HERE, "results.json")
+SCENARIO_DIR = os.path.join(HERE, "scenarios")
 
 # ---------------------------------------------------------------------------
 # Case parameters (single place to edit; provenance in the Supplementary Material)
@@ -120,8 +133,8 @@ CONTRACT_RATE_PER_T = 99071.0 * 12 / 1064.8     # = 1,116.5 R$/t collected
 # the horizons. COOPERVIDA is
 # equal_share, so members are paid solely from the distributable Net
 # (Eq 9.8, I_share = Net/N/12). These C_* are therefore operating expenses
-# paid out of revenue BEFORE the member distribution — hired non-member labour
-# (drivers, administrative and technical staff), fuel, maintenance — never
+# paid out of revenue BEFORE the member distribution (hired non-member labour
+# such as drivers, administrative and technical staff, fuel, maintenance), never
 # member remuneration. Consequence: scaling them proportional to collected
 # mass (more throughput -> more hired drivers/admin) does NOT double-count
 # member pay, because no money in C_* ever reaches a member. P04 Quadro 6
@@ -311,7 +324,7 @@ def cvmr_prices(hid: str) -> dict:
 
 def make_b0(base: dict) -> dict:
     scn = copy.deepcopy(base)
-    scn["name"] = "B0 — formal-only representation (2024)"
+    scn["name"] = "B0: formal-only representation (2024)"
     scn["nodes"] = [n for n in scn["nodes"] if n["data"].get("nodeType") != "config"]
     keep = {n["id"] for n in scn["nodes"]}
     scn["edges"] = [e for e in scn["edges"] if e["source"] in keep and e["target"] in keep]
@@ -320,7 +333,7 @@ def make_b0(base: dict) -> dict:
 
 def make_b1(base: dict) -> dict:
     scn = copy.deepcopy(base)
-    scn["name"] = "B1 — calibrated coexistence baseline (2024)"
+    scn["name"] = "B1: calibrated coexistence baseline (2024)"
     return scn
 
 
@@ -371,7 +384,7 @@ def make_horizon(base: dict, hid: str, variant: str,
     scn = copy.deepcopy(base)
     tag = {"a": "expansion only", "b": "inclusive integration",
            "x": "infrastructure lag"}[variant]
-    scn["name"] = (f"{hid}{variant} — {h['year']} PMCS "
+    scn["name"] = (f"{hid}{variant}: {h['year']} PMCS "
                    f"(cov {h['coverage']:.0%}, adh {h['adhesion']:.0%}, "
                    f"eff {h['eff']:.0%}, {tag})")
 
@@ -449,7 +462,7 @@ def make_horizon(base: dict, hid: str, variant: str,
                                "Steel": prices_mc["Steel"]},
             },
         }
-        d["roles"] = [{"id": "r1", "name": "Cooperados CVMR",
+        d["roles"] = [{"id": "r1", "name": "CVMR cooperative members",
                        "headcount": cooperados,
                        "labour_status": "cooperative", "weight": 1.0,
                        "zeta": 0.0,
@@ -879,7 +892,13 @@ def main(argv: list[str]) -> int:
         "sensitivity": {},
     }
 
+    os.makedirs(SCENARIO_DIR, exist_ok=True)
     for sid, scn in scenarios.items():
+        year = HORIZONS[sid[:2]]["year"] if sid[:2] in HORIZONS else 2024
+        with open(os.path.join(SCENARIO_DIR, f"{sid}_{year}.json"), "w",
+                  encoding="utf-8") as fh:
+            json.dump(scn, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
         rec = extract(run(scn), min_wage)
         rec["name"] = scn["name"]
         out["scenarios"][sid] = rec
@@ -1213,6 +1232,7 @@ def main(argv: list[str]) -> int:
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
     print(f"\nwrote {OUT}")
+    print(f"wrote {len(scenarios)} scenario documents to {SCENARIO_DIR}")
     return 0
 
 

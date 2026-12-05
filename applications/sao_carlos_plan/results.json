@@ -137,7 +137,7 @@
     "balanced": true
    },
    "warnings": [],
-   "name": "B0 — formal-only representation (2024)"
+   "name": "B0: formal-only representation (2024)"
   },
   "B1": {
    "physical": {
@@ -177,22 +177,22 @@
      "reject_disposed": 138.62,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.589,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.589,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 13.869
+      "Aluminium": 13.869,
+      "Other_Plastics": 124.655
      }
     },
     "COOPERVIDA, formal cooperative (observed 2024/2025)": {
@@ -205,20 +205,20 @@
      "reject_disposed": 720.08,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 55.632,
+      "Cardboard": 424.591,
+      "Glass_Clear": 172.65,
       "Other_Plastics": 86.453,
       "Steel": 230.2,
-      "Glass_Clear": 172.65,
-      "Cardboard": 424.591,
+      "Paper": 55.632,
       "LDPE": 95.277
      },
      "sold_by_material": {
       "Paper": 21.709,
-      "Other_Plastics": 18.741,
-      "Glass_Clear": 11.979,
       "Cardboard": 176.759,
+      "Glass_Clear": 11.979,
       "Steel": 81.846,
-      "LDPE": 12.39
+      "LDPE": 12.39,
+      "Other_Plastics": 18.741
      }
     }
    },
@@ -308,7 +308,7 @@
     "balanced": true
    },
    "warnings": [],
-   "name": "B1 — calibrated coexistence baseline (2024)"
+   "name": "B1: calibrated coexistence baseline (2024)"
   },
   "H1a": {
    "physical": {
@@ -348,22 +348,22 @@
      "reject_disposed": 138.62,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.563,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.563,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 13.844
+      "Aluminium": 13.844,
+      "Other_Plastics": 124.655
      }
     },
     "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
@@ -376,20 +376,20 @@
      "reject_disposed": 1540.73,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 262.811,
+      "Cardboard": 670.651,
+      "Glass_Clear": 254.082,
       "Other_Plastics": 751.349,
       "Steel": 104.684,
-      "Glass_Clear": 254.082,
-      "Cardboard": 670.651,
+      "Paper": 262.811,
       "LDPE": 861.485
      },
      "sold_by_material": {
       "Paper": 188.282,
-      "Other_Plastics": 299.014,
-      "Glass_Clear": 32.365,
       "Cardboard": 512.561,
+      "Glass_Clear": 32.365,
       "Steel": 68.33,
-      "LDPE": 205.676
+      "LDPE": 205.676,
+      "Other_Plastics": 299.014
      }
     }
    },
@@ -425,7 +425,7 @@
     },
     {
      "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
-     "role": "Cooperados CVMR",
+     "role": "CVMR cooperative members",
      "headcount": 80,
      "monthly_income": 3068.1,
      "mw_ratio": 2.021
@@ -479,7 +479,7 @@
     "balanced": true
    },
    "warnings": [],
-   "name": "H1a — 2028 PMCS (cov 50%, adh 30%, eff 45%, expansion only)"
+   "name": "H1a: 2028 PMCS (cov 50%, adh 30%, eff 45%, expansion only)"
   },
   "H1b": {
    "physical": {
@@ -519,12 +519,12 @@
      "reject_disposed": 138.62,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.563,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.563,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {}
@@ -539,20 +539,20 @@
      "reject_disposed": 1540.73,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 262.811,
+      "Cardboard": 670.651,
+      "Glass_Clear": 254.082,
       "Other_Plastics": 751.349,
       "Steel": 104.684,
-      "Glass_Clear": 254.082,
-      "Cardboard": 670.651,
+      "Paper": 262.811,
       "LDPE": 861.485
      },
      "sold_by_material": {
       "Paper": 188.282,
-      "Other_Plastics": 299.014,
-      "Glass_Clear": 32.365,
       "Cardboard": 512.561,
+      "Glass_Clear": 32.365,
       "Steel": 68.33,
-      "LDPE": 205.676
+      "LDPE": 205.676,
+      "Other_Plastics": 299.014
      }
     },
     "CVMR, F.2 purchase desk (registered waste pickers)": {
@@ -567,12 +567,12 @@
      "captured_by_material": {},
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 13.844
+      "Aluminium": 13.844,
+      "Other_Plastics": 124.655
      }
     }
    },
@@ -618,7 +618,7 @@
     },
     {
      "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
-     "role": "Cooperados CVMR",
+     "role": "CVMR cooperative members",
      "headcount": 80,
      "monthly_income": 3068.1,
      "mw_ratio": 2.021
@@ -687,7 +687,7 @@
     "balanced": true
    },
    "warnings": [],
-   "name": "H1b — 2028 PMCS (cov 50%, adh 30%, eff 45%, inclusive integration)"
+   "name": "H1b: 2028 PMCS (cov 50%, adh 30%, eff 45%, inclusive integration)"
   },
   "H1x": {
    "physical": {
@@ -727,22 +727,22 @@
      "reject_disposed": 138.62,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.563,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.563,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 13.844
+      "Aluminium": 13.844,
+      "Other_Plastics": 124.655
      }
     },
     "COOPERVIDA, current shed (infrastructure lag)": {
@@ -755,20 +755,20 @@
      "reject_disposed": 2459.59,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 262.811,
+      "Cardboard": 670.651,
+      "Glass_Clear": 254.082,
       "Other_Plastics": 751.349,
       "Steel": 104.684,
-      "Glass_Clear": 254.082,
-      "Cardboard": 670.651,
+      "Paper": 262.811,
       "LDPE": 861.485
      },
      "sold_by_material": {
       "Paper": 55.837,
-      "Other_Plastics": 88.675,
-      "Glass_Clear": 9.598,
       "Cardboard": 152.005,
+      "Glass_Clear": 9.598,
       "Steel": 20.264,
-      "LDPE": 60.995
+      "LDPE": 60.995,
+      "Other_Plastics": 88.675
      }
     }
    },
@@ -860,7 +860,7 @@
    "warnings": [
     "Config 'COOPERVIDA, current shed (infrastructure lag)': source-capture capability 2907.2 t/yr exceeds facility_capacity 1550.0 t/yr - inflow above capacity will be rejected unprocessed"
    ],
-   "name": "H1x — 2028 PMCS (cov 50%, adh 30%, eff 45%, infrastructure lag)"
+   "name": "H1x: 2028 PMCS (cov 50%, adh 30%, eff 45%, infrastructure lag)"
   },
   "H2a": {
    "physical": {
@@ -900,22 +900,22 @@
      "reject_disposed": 138.63,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.668,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.668,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 13.943
+      "Aluminium": 13.943,
+      "Other_Plastics": 124.655
      }
     },
     "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
@@ -928,20 +928,20 @@
      "reject_disposed": 3782.72,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 899.963,
+      "Cardboard": 2296.558,
+      "Glass_Clear": 870.07,
       "Other_Plastics": 2572.896,
       "Steel": 358.477,
-      "Glass_Clear": 870.07,
-      "Cardboard": 2296.558,
+      "Paper": 899.963,
       "LDPE": 2950.046
      },
      "sold_by_material": {
       "Paper": 837.865,
-      "Other_Plastics": 1479.12,
-      "Glass_Clear": 160.097,
       "Cardboard": 2138.095,
+      "Glass_Clear": 160.097,
       "Steel": 333.742,
-      "LDPE": 1017.409
+      "LDPE": 1017.409,
+      "Other_Plastics": 1479.12
      }
     }
    },
@@ -977,7 +977,7 @@
     },
     {
      "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
-     "role": "Cooperados CVMR",
+     "role": "CVMR cooperative members",
      "headcount": 195,
      "monthly_income": 3068.1,
      "mw_ratio": 2.021
@@ -1031,7 +1031,7 @@
     "balanced": true
    },
    "warnings": [],
-   "name": "H2a — 2030 PMCS (cov 100%, adh 51%, eff 60%, expansion only)"
+   "name": "H2a: 2030 PMCS (cov 100%, adh 51%, eff 60%, expansion only)"
   },
   "H2b": {
    "physical": {
@@ -1071,12 +1071,12 @@
      "reject_disposed": 138.63,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.668,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.668,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {}
@@ -1091,20 +1091,20 @@
      "reject_disposed": 3782.72,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 899.963,
+      "Cardboard": 2296.558,
+      "Glass_Clear": 870.07,
       "Other_Plastics": 2572.896,
       "Steel": 358.477,
-      "Glass_Clear": 870.07,
-      "Cardboard": 2296.558,
+      "Paper": 899.963,
       "LDPE": 2950.046
      },
      "sold_by_material": {
       "Paper": 837.865,
-      "Other_Plastics": 1479.12,
-      "Glass_Clear": 160.097,
       "Cardboard": 2138.095,
+      "Glass_Clear": 160.097,
       "Steel": 333.742,
-      "LDPE": 1017.409
+      "LDPE": 1017.409,
+      "Other_Plastics": 1479.12
      }
     },
     "CVMR, F.2 purchase desk (registered waste pickers)": {
@@ -1119,12 +1119,12 @@
      "captured_by_material": {},
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 13.943
+      "Aluminium": 13.943,
+      "Other_Plastics": 124.655
      }
     }
    },
@@ -1170,7 +1170,7 @@
     },
     {
      "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
-     "role": "Cooperados CVMR",
+     "role": "CVMR cooperative members",
      "headcount": 195,
      "monthly_income": 3068.1,
      "mw_ratio": 2.021
@@ -1239,7 +1239,7 @@
     "balanced": true
    },
    "warnings": [],
-   "name": "H2b — 2030 PMCS (cov 100%, adh 51%, eff 60%, inclusive integration)"
+   "name": "H2b: 2030 PMCS (cov 100%, adh 51%, eff 60%, inclusive integration)"
   },
   "H2x": {
    "physical": {
@@ -1279,22 +1279,22 @@
      "reject_disposed": 138.63,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.668,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.668,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 13.943
+      "Aluminium": 13.943,
+      "Other_Plastics": 124.655
      }
     },
     "COOPERVIDA, current shed (infrastructure lag)": {
@@ -1307,20 +1307,20 @@
      "reject_disposed": 9361.68,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 899.963,
+      "Cardboard": 2296.558,
+      "Glass_Clear": 870.07,
       "Other_Plastics": 2572.896,
       "Steel": 358.477,
-      "Glass_Clear": 870.07,
-      "Cardboard": 2296.558,
+      "Paper": 899.963,
       "LDPE": 2950.046
      },
      "sold_by_material": {
       "Paper": 55.837,
-      "Other_Plastics": 88.675,
-      "Glass_Clear": 9.598,
       "Cardboard": 152.005,
+      "Glass_Clear": 9.598,
       "Steel": 20.264,
-      "LDPE": 60.995
+      "LDPE": 60.995,
+      "Other_Plastics": 88.675
      }
     }
    },
@@ -1412,7 +1412,7 @@
    "warnings": [
     "Config 'COOPERVIDA, current shed (infrastructure lag)': source-capture capability 9955.5 t/yr exceeds facility_capacity 1550.0 t/yr - inflow above capacity will be rejected unprocessed"
    ],
-   "name": "H2x — 2030 PMCS (cov 100%, adh 51%, eff 60%, infrastructure lag)"
+   "name": "H2x: 2030 PMCS (cov 100%, adh 51%, eff 60%, infrastructure lag)"
   },
   "H3a": {
    "physical": {
@@ -1452,22 +1452,22 @@
      "reject_disposed": 138.63,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.734,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.734,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 14.006
+      "Aluminium": 14.006,
+      "Other_Plastics": 124.655
      }
     },
     "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
@@ -1480,20 +1480,20 @@
      "reject_disposed": 3021.3,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 1187.675,
+      "Cardboard": 3030.752,
+      "Glass_Clear": 1148.226,
       "Other_Plastics": 3395.434,
       "Steel": 473.08,
-      "Glass_Clear": 1148.226,
-      "Cardboard": 3030.752,
+      "Paper": 1187.675,
       "LDPE": 3893.155
      },
      "sold_by_material": {
       "Paper": 1105.725,
-      "Other_Plastics": 3049.221,
-      "Glass_Clear": 330.042,
       "Cardboard": 2821.63,
+      "Glass_Clear": 330.042,
       "Steel": 440.438,
-      "LDPE": 2097.399
+      "LDPE": 2097.399,
+      "Other_Plastics": 3049.221
      }
     }
    },
@@ -1529,7 +1529,7 @@
     },
     {
      "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
-     "role": "Cooperados CVMR",
+     "role": "CVMR cooperative members",
      "headcount": 258,
      "monthly_income": 3068.1,
      "mw_ratio": 2.021
@@ -1583,7 +1583,7 @@
     "balanced": true
    },
    "warnings": [],
-   "name": "H3a — 2036 PMCS (cov 100%, adh 67%, eff 75%, expansion only)"
+   "name": "H3a: 2036 PMCS (cov 100%, adh 67%, eff 75%, expansion only)"
   },
   "H3b": {
    "physical": {
@@ -1623,12 +1623,12 @@
      "reject_disposed": 138.63,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.734,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.734,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {}
@@ -1643,20 +1643,20 @@
      "reject_disposed": 3021.3,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 1187.675,
+      "Cardboard": 3030.752,
+      "Glass_Clear": 1148.226,
       "Other_Plastics": 3395.434,
       "Steel": 473.08,
-      "Glass_Clear": 1148.226,
-      "Cardboard": 3030.752,
+      "Paper": 1187.675,
       "LDPE": 3893.155
      },
      "sold_by_material": {
       "Paper": 1105.725,
-      "Other_Plastics": 3049.221,
-      "Glass_Clear": 330.042,
       "Cardboard": 2821.63,
+      "Glass_Clear": 330.042,
       "Steel": 440.438,
-      "LDPE": 2097.399
+      "LDPE": 2097.399,
+      "Other_Plastics": 3049.221
      }
     },
     "CVMR, F.2 purchase desk (registered waste pickers)": {
@@ -1671,12 +1671,12 @@
      "captured_by_material": {},
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 14.006
+      "Aluminium": 14.006,
+      "Other_Plastics": 124.655
      }
     }
    },
@@ -1722,7 +1722,7 @@
     },
     {
      "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
-     "role": "Cooperados CVMR",
+     "role": "CVMR cooperative members",
      "headcount": 258,
      "monthly_income": 3068.1,
      "mw_ratio": 2.021
@@ -1791,7 +1791,7 @@
     "balanced": true
    },
    "warnings": [],
-   "name": "H3b — 2036 PMCS (cov 100%, adh 67%, eff 75%, inclusive integration)"
+   "name": "H3b: 2036 PMCS (cov 100%, adh 67%, eff 75%, inclusive integration)"
   },
   "H3x": {
    "physical": {
@@ -1831,22 +1831,22 @@
      "reject_disposed": 138.63,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.734,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.734,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 14.006
+      "Aluminium": 14.006,
+      "Other_Plastics": 124.655
      }
     },
     "COOPERVIDA, current shed (infrastructure lag)": {
@@ -1859,20 +1859,20 @@
      "reject_disposed": 12478.38,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 1187.675,
+      "Cardboard": 3030.752,
+      "Glass_Clear": 1148.226,
       "Other_Plastics": 3395.434,
       "Steel": 473.08,
-      "Glass_Clear": 1148.226,
-      "Cardboard": 3030.752,
+      "Paper": 1187.675,
       "LDPE": 3893.155
      },
      "sold_by_material": {
       "Paper": 55.837,
-      "Other_Plastics": 88.675,
-      "Glass_Clear": 9.598,
       "Cardboard": 152.005,
+      "Glass_Clear": 9.598,
       "Steel": 20.264,
-      "LDPE": 60.995
+      "LDPE": 60.995,
+      "Other_Plastics": 88.675
      }
     }
    },
@@ -1964,7 +1964,7 @@
    "warnings": [
     "Config 'COOPERVIDA, current shed (infrastructure lag)': source-capture capability 13138.2 t/yr exceeds facility_capacity 1550.0 t/yr - inflow above capacity will be rejected unprocessed"
    ],
-   "name": "H3x — 2036 PMCS (cov 100%, adh 67%, eff 75%, infrastructure lag)"
+   "name": "H3x: 2036 PMCS (cov 100%, adh 67%, eff 75%, infrastructure lag)"
   },
   "H4a": {
    "physical": {
@@ -2004,22 +2004,22 @@
      "reject_disposed": 138.63,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.632,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.632,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 13.909
+      "Aluminium": 13.909,
+      "Other_Plastics": 124.655
      }
     },
     "COOPERVIDA, CVMR materials recovery centre (PMCS)": {
@@ -2032,20 +2032,20 @@
      "reject_disposed": 1317.55,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 1496.268,
+      "Cardboard": 3818.23,
+      "Glass_Clear": 1446.569,
       "Other_Plastics": 4277.668,
       "Steel": 473.777,
-      "Glass_Clear": 1446.569,
-      "Cardboard": 3818.23,
+      "Paper": 1496.268,
       "LDPE": 4904.712
      },
      "sold_by_material": {
       "Paper": 1393.025,
-      "Other_Plastics": 3982.509,
-      "Glass_Clear": 833.647,
       "Cardboard": 3554.773,
+      "Glass_Clear": 833.647,
       "Steel": 441.087,
-      "LDPE": 4566.287
+      "LDPE": 4566.287,
+      "Other_Plastics": 3982.509
      }
     }
    },
@@ -2081,7 +2081,7 @@
     },
     {
      "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
-     "role": "Cooperados CVMR",
+     "role": "CVMR cooperative members",
      "headcount": 325,
      "monthly_income": 3068.1,
      "mw_ratio": 2.021
@@ -2135,7 +2135,7 @@
     "balanced": true
    },
    "warnings": [],
-   "name": "H4a — 2045 PMCS (cov 100%, adh 85%, eff 90%, expansion only)"
+   "name": "H4a: 2045 PMCS (cov 100%, adh 85%, eff 90%, expansion only)"
   },
   "H4b": {
    "physical": {
@@ -2175,12 +2175,12 @@
      "reject_disposed": 138.63,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.632,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.632,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {}
@@ -2195,20 +2195,20 @@
      "reject_disposed": 1317.55,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 1496.268,
+      "Cardboard": 3818.23,
+      "Glass_Clear": 1446.569,
       "Other_Plastics": 4277.668,
       "Steel": 473.777,
-      "Glass_Clear": 1446.569,
-      "Cardboard": 3818.23,
+      "Paper": 1496.268,
       "LDPE": 4904.712
      },
      "sold_by_material": {
       "Paper": 1393.025,
-      "Other_Plastics": 3982.509,
-      "Glass_Clear": 833.647,
       "Cardboard": 3554.773,
+      "Glass_Clear": 833.647,
       "Steel": 441.087,
-      "LDPE": 4566.287
+      "LDPE": 4566.287,
+      "Other_Plastics": 3982.509
      }
     },
     "CVMR, F.2 purchase desk (registered waste pickers)": {
@@ -2223,12 +2223,12 @@
      "captured_by_material": {},
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 13.909
+      "Aluminium": 13.909,
+      "Other_Plastics": 124.655
      }
     }
    },
@@ -2274,7 +2274,7 @@
     },
     {
      "config": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
-     "role": "Cooperados CVMR",
+     "role": "CVMR cooperative members",
      "headcount": 325,
      "monthly_income": 3068.1,
      "mw_ratio": 2.021
@@ -2343,7 +2343,7 @@
     "balanced": true
    },
    "warnings": [],
-   "name": "H4b — 2045 PMCS (cov 100%, adh 85%, eff 90%, inclusive integration)"
+   "name": "H4b: 2045 PMCS (cov 100%, adh 85%, eff 90%, inclusive integration)"
   },
   "H4x": {
    "physical": {
@@ -2383,22 +2383,22 @@
      "reject_disposed": 138.63,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 87.461,
-      "Other_Plastics": 169.092,
-      "Aluminium": 14.632,
-      "Steel": 227.4,
-      "Glass_Clear": 23.323,
       "Cardboard": 209.907,
+      "Glass_Clear": 23.323,
+      "Other_Plastics": 169.092,
+      "Steel": 227.4,
+      "Aluminium": 14.632,
+      "Paper": 87.461,
       "LDPE": 104.954
      },
      "sold_by_material": {
       "Paper": 63.628,
-      "Other_Plastics": 124.655,
-      "Glass_Clear": 6.787,
       "Cardboard": 183.249,
+      "Glass_Clear": 6.787,
       "Steel": 209.549,
       "LDPE": 71.264,
-      "Aluminium": 13.909
+      "Aluminium": 13.909,
+      "Other_Plastics": 124.655
      }
     },
     "COOPERVIDA, current shed (infrastructure lag)": {
@@ -2411,20 +2411,20 @@
      "reject_disposed": 15702.81,
      "unsold_disposed": 0,
      "captured_by_material": {
-      "Paper": 1496.268,
+      "Cardboard": 3818.23,
+      "Glass_Clear": 1446.569,
       "Other_Plastics": 4277.668,
       "Steel": 473.777,
-      "Glass_Clear": 1446.569,
-      "Cardboard": 3818.23,
+      "Paper": 1496.268,
       "LDPE": 4904.712
      },
      "sold_by_material": {
       "Paper": 56.253,
-      "Other_Plastics": 89.336,
-      "Glass_Clear": 9.67,
       "Cardboard": 153.136,
+      "Glass_Clear": 9.67,
       "Steel": 16.228,
-      "LDPE": 61.449
+      "LDPE": 61.449,
+      "Other_Plastics": 89.336
      }
     }
    },
@@ -2516,7 +2516,7 @@
    "warnings": [
     "Config 'COOPERVIDA, current shed (infrastructure lag)': source-capture capability 16551.9 t/yr exceeds facility_capacity 1550.0 t/yr - inflow above capacity will be rejected unprocessed"
    ],
-   "name": "H4x — 2045 PMCS (cov 100%, adh 85%, eff 90%, infrastructure lag)"
+   "name": "H4x: 2045 PMCS (cov 100%, adh 85%, eff 90%, infrastructure lag)"
   }
  },
  "sensitivity": {
@@ -2526,12 +2526,12 @@
     "coop_monthly": 3068.1,
     "catador_marketed": 673.04,
     "catador_captured_by_material": {
-     "Paper": 87.461,
-     "Other_Plastics": 169.092,
-     "Aluminium": 14.632,
-     "Steel": 227.4,
-     "Glass_Clear": 23.323,
      "Cardboard": 209.907,
+     "Glass_Clear": 23.323,
+     "Other_Plastics": 169.092,
+     "Steel": 227.4,
+     "Aluminium": 14.632,
+     "Paper": 87.461,
      "LDPE": 104.954
     },
     "cvmr_sold": 14771.33
@@ -2541,12 +2541,12 @@
     "coop_monthly": 3068.1,
     "catador_marketed": 641.37,
     "catador_captured_by_material": {
-     "Paper": 87.461,
-     "Other_Plastics": 169.092,
-     "Aluminium": 14.033,
-     "Steel": 193.645,
-     "Glass_Clear": 23.323,
      "Cardboard": 209.907,
+     "Glass_Clear": 23.323,
+     "Other_Plastics": 169.092,
+     "Steel": 193.645,
+     "Aluminium": 14.033,
+     "Paper": 87.461,
      "LDPE": 104.954
     },
     "cvmr_sold": 14803.31
@@ -2556,12 +2556,12 @@
     "coop_monthly": 3068.1,
     "catador_marketed": 548.59,
     "catador_captured_by_material": {
-     "Paper": 87.461,
-     "Other_Plastics": 169.092,
-     "Aluminium": 2.195,
-     "Steel": 105.177,
-     "Glass_Clear": 23.323,
      "Cardboard": 209.907,
+     "Glass_Clear": 23.323,
+     "Other_Plastics": 169.092,
+     "Steel": 105.177,
+     "Aluminium": 2.195,
+     "Paper": 87.461,
      "LDPE": 104.954
     },
     "cvmr_sold": 14896.7
@@ -2571,12 +2571,12 @@
     "coop_monthly": 3068.1,
     "catador_marketed": 673.04,
     "catador_captured_by_material": {
-     "Paper": 87.461,
-     "Other_Plastics": 169.092,
-     "Aluminium": 14.632,
-     "Steel": 227.4,
-     "Glass_Clear": 23.323,
      "Cardboard": 209.907,
+     "Glass_Clear": 23.323,
+     "Other_Plastics": 169.092,
+     "Steel": 227.4,
+     "Aluminium": 14.632,
+     "Paper": 87.461,
      "LDPE": 104.954
     },
     "cvmr_sold": 14771.33
@@ -2586,12 +2586,12 @@
     "coop_monthly": 3068.1,
     "catador_marketed": 641.37,
     "catador_captured_by_material": {
-     "Paper": 87.461,
-     "Other_Plastics": 169.092,
-     "Aluminium": 14.033,
-     "Steel": 193.645,
-     "Glass_Clear": 23.323,
      "Cardboard": 209.907,
+     "Glass_Clear": 23.323,
+     "Other_Plastics": 169.092,
+     "Steel": 193.645,
+     "Aluminium": 14.033,
+     "Paper": 87.461,
      "LDPE": 104.954
     },
     "cvmr_sold": 14803.31
@@ -2601,12 +2601,12 @@
     "coop_monthly": 3068.1,
     "catador_marketed": 548.59,
     "catador_captured_by_material": {
-     "Paper": 87.461,
-     "Other_Plastics": 169.092,
-     "Aluminium": 2.195,
-     "Steel": 105.177,
-     "Glass_Clear": 23.323,
      "Cardboard": 209.907,
+     "Glass_Clear": 23.323,
+     "Other_Plastics": 169.092,
+     "Steel": 105.177,
+     "Aluminium": 2.195,
+     "Paper": 87.461,
      "LDPE": 104.954
     },
     "cvmr_sold": 14896.7

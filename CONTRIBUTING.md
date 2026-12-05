@@ -11,10 +11,10 @@ it) so the behaviour can be reproduced.
 ## Proposing a change
 
 1. Open an issue first for anything that changes the formulation, so the
-   change can be discussed against the published equations.
+   change can be discussed against the equations of the model.
 2. Fork the repository and work on a branch.
 3. Keep the equation tags in the code comments (`Eq 7.5`, `Chapter 11`)
-   consistent with the *Complete Model Formulation* supplement of the article.
+   consistent with the *Complete Model Formulation* in `docs/`.
    If a change alters an equation, say so explicitly in the pull request.
 4. Add or update tests. Every scenario must still close: the relative
    mass-balance residual is checked on each run and must stay within the
@@ -41,7 +41,7 @@ it) so the behaviour can be reproduced.
 
 ## Scope
 
-The engine is the reference implementation of the published framework. Changes
+The engine is the reference implementation of the WasteNODE formulation. Changes
 that extend it (new material factors, additional payment rules, further
 environmental channels) are welcome. Changes that would break mass conservation
 or the traced-origin accounting are not.

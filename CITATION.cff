@@ -1,15 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite both the software and the article below."
 type: software
-title: "WasteNODE model: a configuration-based mass-flow framework for modelling coexisting recovery systems in municipal solid waste management"
+title: "WasteNODE: Waste Network for Optimization, Decision-making, and Equity"
 abstract: >-
-  A configuration-based, mass-conserving modelling framework that represents
-  each recovery arrangement of a municipal solid waste system, from the
-  autonomous waste picker to the formal enterprise, as a configuration defined
-  by its attributes, and computes technical, economic, social, and
-  environmental outcomes from one shared material-flow ledger. Reference
-  implementation, São Carlos validation case, and reproduction scripts of the
-  accompanying article.
+  WasteNODE is a configuration-based, mass-conserving model of municipal solid
+  waste systems in which formal services, waste-picker organisations,
+  autonomous collectors, and intermediary markets operate on the same waste
+  stream. Every recovery arrangement is a configuration defined by independent
+  physical, organisational, labour, and market attributes, and technical,
+  economic, social, and environmental outcomes, including origin-traced
+  greenhouse-gas accounting, derive from one mass-conserving flow ledger. The
+  release contains the computation engine, its verification suite, validation
+  cases for São Carlos, Brazil, and a reference application to the city's
+  selective-collection plan.
 authors:
   - family-names: Benites
     given-names: Igor Matheus

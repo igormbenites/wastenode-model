@@ -1,0 +1,434 @@
+{
+  "name": "H2a: 2030 PMCS (cov 100%, adh 51%, eff 60%, expansion only)",
+  "description": "Calibrated baseline of the São Carlos (SP, Brazil) municipal household waste system, built from P01 - Diagnóstico PMCS-SC (VITA Engenharia, Sep 2025). Population 2027 (interpolated, 257,718); composition 2025 (§6.1 gravimetry); flows observed 2024 (Tabela 4: total household waste 72,829.8 t/yr; COOPERVIDA collected 1,064.8 t and sold 328.5 t; waste pickers sold about 673 t, derived from the 67.2% informal share reported by ABREMA). Contamination: rejects 20.57% + medicines 0.42% + paint packaging 0.36% + WEEE 0.39% are carried as c_cont = 0.2175, and the composition is normalised over the recoverable 78.25%; the engine registry is fixed, so these fractions are not declared as a separate material. Per-material availability is unaffected. Generation per capita g_pc = 0.7742327 kg/cap/day is back-calculated at the 2027 population, and metals are split 97.5/2.5 steel/aluminium following §6.2. COOPERVIDA selectivity mirrors the §6.2 Quadro 8 inbound shares, restricted to the materials present in the §6.1 Tier-1 stream (PET and PS have no separate fraction in the §6.1 mapping, so the PET channel carries no mass in this case; Case 2 resolves the PET-bearing subsystem). Waste-picker selectivity is value-ordered (aluminium 1.00 > steel 0.78 > cardboard 0.72 > other plastics 0.58 > LDPE 0.36 > paper 0.30 > glass 0.08), reflecting how autonomous pickers prioritise high-value material; q_k = 0.029698 is solved so that net sold mass reaches the 673.0 t target (desired capability 1,113.7 t, realised capture 836.7 t, about 22.3 kg per picker-day; the gap is unmet demand for scarce high-value materials, chiefly aluminium, of which only 14.6 t/yr exists in the whole stream and all of it is taken by the priority-1 waste pickers). A documented consequence of that competition is that COOPERVIDA (priority 2) receives no aluminium although its Quadro 8 inbound share lists 0.46%, so its q_k was re-solved (0.118965) to hold collected mass at the observed 1,064.8 t. Recovery rates follow the Quadro 9 ordering, with levels solved in Case 2 against the observed 30.9% sold-over-collected share and carried here unchanged; COOPERVIDA sold mass reproduces 323.4 t (-1.6% against the 328.5 t target), the shortfall being the aluminium ceded to the waste pickers. Prices are reference values from examples/recycling_prices_brazil.json (ICS Anuário da Reciclagem 2024, base 2023; Recicla Sampa SP 2023-2024), converted from R$/kg to R$/t. The waste-picker channel to scrap dealers uses range minima and national category averages (mixed paper 360); the COOPERVIDA channel uses range maxima and São Paulo sorted-material quotes (white paper 700, PET 2000); PS has no consolidated quote and is proxied by the national plastics average (1340). These are reference prices, not São Carlos-observed quotes (P01 carries no price table); replace them with local quotes before drawing economic conclusions. Contract revenue uses the observed service contract (R$ 99,071 per month). All economics are monthly.",
+  "global_params": {
+    "min_wage_monthly": 1518,
+    "fair_price_floors": {}
+  },
+  "nodes": [
+    {
+      "id": "src_rdo",
+      "type": "sourceNode",
+      "position": {
+        "x": 60,
+        "y": 320
+      },
+      "data": {
+        "label": "São Carlos municipal MSW, total generation (pop. 2027, comp. 2025, flows obs. 2024)",
+        "nodeType": "source",
+        "P": 259101,
+        "g_pc": 0.7742327,
+        "D": 365,
+        "c_cont": 0.2175,
+        "eta_cov": 1.0,
+        "eta_col": 1.0,
+        "f": {
+          "Organic_Food": 0.573803,
+          "Cardboard": 0.078594,
+          "LDPE": 0.100958,
+          "Other_Plastics": 0.088051,
+          "Textiles": 0.085495,
+          "Paper": 0.030799,
+          "Glass_Clear": 0.029776,
+          "Steel": 0.012268,
+          "Aluminium": 0.000256
+        }
+      }
+    },
+    {
+      "id": "cfg_catadores",
+      "type": "configNode",
+      "position": {
+        "x": 430,
+        "y": 80
+      },
+      "data": {
+        "label": "Autonomous waste pickers, informal (ABREMA-derived, ~150 active)",
+        "nodeType": "config",
+        "org_form": "OA",
+        "facility_type": "none_public",
+        "capability_level": "L0",
+        "src_capture": true,
+        "fml_delivery": false,
+        "com_trade": false,
+        "collection_mode": "source_capture",
+        "labour_arrangement": "informal",
+        "fair_price_eligible": false,
+        "priority": 1,
+        "N_cap": 150,
+        "q_k": 0.029698,
+        "D_k": 250,
+        "transport_loss_fraction": 0.03,
+        "selectivity": {
+          "Aluminium": 1.0,
+          "Steel": 0.78,
+          "Cardboard": 0.72,
+          "Other_Plastics": 0.58,
+          "LDPE": 0.36,
+          "Paper": 0.3,
+          "Glass_Clear": 0.08
+        },
+        "delivery_shares": {},
+        "recovery_rates": {
+          "Cardboard": 0.9,
+          "Paper": 0.75,
+          "LDPE": 0.7,
+          "Other_Plastics": 0.76,
+          "Glass_Clear": 0.3,
+          "Aluminium": 0.98,
+          "Steel": 0.95
+        },
+        "reject_destinations": {
+          "controlled_landfill": 1.0
+        },
+        "unsold_destinations": {
+          "controlled_landfill": 1.0
+        },
+        "reject_allocations": {
+          "disp_aterro": 1.0
+        },
+        "unsold_allocations": {
+          "disp_aterro": 1.0
+        },
+        "facility_capacity": 1500,
+        "tau_transfer": 1.0,
+        "buyer_allocations": {
+          "buy_sucateiros": {
+            "buyer_class": "scrap_yard",
+            "material_shares": {
+              "Cardboard": 1.0,
+              "Paper": 1.0,
+              "LDPE": 1.0,
+              "Other_Plastics": 1.0,
+              "Glass_Clear": 1.0,
+              "Aluminium": 1.0,
+              "Steel": 1.0
+            },
+            "prices_obs": {
+              "Cardboard": 650.0,
+              "Paper": 360.0,
+              "LDPE": 1000.0,
+              "Other_Plastics": 1340.0,
+              "Glass_Clear": 650.0,
+              "Aluminium": 4720.0,
+              "Steel": 870.0
+            }
+          }
+        },
+        "trade_buyer_allocations": {},
+        "R_contract": 0,
+        "R_other": 0,
+        "C_labour": 0,
+        "C_maintenance": 80,
+        "C_equipment": 40,
+        "C_transport": 180,
+        "C_other_op": 0,
+        "C_buy": 0,
+        "payment_rule": "direct_sale",
+        "pes_lambda_tonne": 0,
+        "pes_lambda_worker": 0,
+        "pes_lambda_fixed": 0,
+        "pes_lambda_ghg": 0,
+        "pes_cap": 1000000000,
+        "has_mechanised_baseline": false,
+        "ef_transport_override": null,
+        "ef_sorting_override": null,
+        "ef_processing_override": null,
+        "roles": [
+          {
+            "id": "r1",
+            "name": "Autonomous waste pickers",
+            "headcount": 150,
+            "labour_status": "informal",
+            "weight": 1.0,
+            "zeta": 0.0,
+            "salary_monthly": 0,
+            "bonus_monthly": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "cfg_cvmr",
+      "type": "configNode",
+      "position": {
+        "x": 430,
+        "y": 480
+      },
+      "data": {
+        "label": "COOPERVIDA, CVMR materials recovery centre (PMCS)",
+        "nodeType": "config",
+        "org_form": "OC",
+        "facility_type": "shed",
+        "capability_level": "L2",
+        "src_capture": true,
+        "fml_delivery": false,
+        "com_trade": false,
+        "collection_mode": "source_capture",
+        "labour_arrangement": "cooperative",
+        "fair_price_eligible": false,
+        "priority": 2,
+        "N_cap": 195,
+        "q_k": 0.0,
+        "D_k": 300,
+        "transport_loss_fraction": 0.02,
+        "selectivity": {
+          "Cardboard": 0.2306825319487411,
+          "LDPE": 0.29632347329924685,
+          "Other_Plastics": 0.25843992697430596,
+          "Paper": 0.09039864749840036,
+          "Glass_Clear": 0.08739602350441147,
+          "Steel": 0.03600800699731729,
+          "Aluminium": 0.0007513897775768852
+        },
+        "delivery_shares": {},
+        "recovery_rates": {
+          "Cardboard": 0.95,
+          "Steel": 0.95,
+          "Glass_Clear": 0.187760088432472,
+          "LDPE": 0.3519175668783762,
+          "Other_Plastics": 0.5866176774189662,
+          "Paper": 0.95,
+          "PET": 0.95,
+          "PS": 0.23470011054058998,
+          "Aluminium": 0.95
+        },
+        "reject_destinations": {
+          "controlled_landfill": 1.0
+        },
+        "unsold_destinations": {
+          "controlled_landfill": 1.0
+        },
+        "reject_allocations": {
+          "disp_aterro": 1.0
+        },
+        "unsold_allocations": {
+          "disp_aterro": 1.0
+        },
+        "facility_capacity": 11946.588781230936,
+        "tau_transfer": 1.0,
+        "buyer_allocations": {
+          "buy_intermediarios": {
+            "buyer_class": "middleman",
+            "material_shares": {
+              "Cardboard": 1.0,
+              "Paper": 1.0,
+              "LDPE": 1.0,
+              "Other_Plastics": 1.0,
+              "Glass_Clear": 1.0
+            },
+            "prices_obs": {
+              "Cardboard": 650.0,
+              "Paper": 700.0,
+              "LDPE": 1700.0,
+              "Other_Plastics": 1340.0,
+              "Glass_Clear": 1950.0
+            }
+          },
+          "buy_metais": {
+            "buyer_class": "scrap_yard",
+            "material_shares": {
+              "Aluminium": 1.0,
+              "Steel": 1.0
+            },
+            "prices_obs": {
+              "Aluminium": 4720.0,
+              "Steel": 870.0
+            }
+          }
+        },
+        "trade_buyer_allocations": {},
+        "R_contract": 341339.95,
+        "R_other": 0,
+        "C_labour": 157073.85700341203,
+        "C_maintenance": 9349.634345441193,
+        "C_equipment": 4674.817172720596,
+        "C_transport": 93496.34345441192,
+        "C_other_op": 600947.7833333333,
+        "C_buy": 0,
+        "payment_rule": "salary",
+        "pes_lambda_tonne": 0,
+        "pes_lambda_worker": 0,
+        "pes_lambda_fixed": 0,
+        "pes_lambda_ghg": 0,
+        "pes_cap": 1000000000,
+        "has_mechanised_baseline": false,
+        "ef_transport_override": null,
+        "ef_sorting_override": 0.008,
+        "ef_processing_override": null,
+        "roles": [
+          {
+            "id": "r1",
+            "name": "CVMR cooperative members",
+            "headcount": 195,
+            "labour_status": "cooperative",
+            "weight": 1.0,
+            "zeta": 0.0,
+            "salary_monthly": 3068.1,
+            "bonus_monthly": 0
+          }
+        ],
+        "use_direct_capability": true,
+        "capture_capacity_tpy": 9955.49065102578,
+        "selectivity_default": 0
+      }
+    },
+    {
+      "id": "buy_sucateiros",
+      "type": "buyerNode",
+      "position": {
+        "x": 850,
+        "y": 40
+      },
+      "data": {
+        "label": "Scrap dealers (waste-picker channel)",
+        "nodeType": "buyer",
+        "buyer_class": "scrap_yard"
+      }
+    },
+    {
+      "id": "buy_globalpet",
+      "type": "buyerNode",
+      "position": {
+        "x": 850,
+        "y": 380
+      },
+      "data": {
+        "label": "Global PET (recycler, invoiced)",
+        "nodeType": "buyer",
+        "buyer_class": "industry_direct"
+      }
+    },
+    {
+      "id": "buy_intermediarios",
+      "type": "buyerNode",
+      "position": {
+        "x": 850,
+        "y": 510
+      },
+      "data": {
+        "label": "Middlemen (paper/cardboard/plastics)",
+        "nodeType": "buyer",
+        "buyer_class": "middleman"
+      }
+    },
+    {
+      "id": "buy_metais",
+      "type": "buyerNode",
+      "position": {
+        "x": 850,
+        "y": 640
+      },
+      "data": {
+        "label": "Metals / scrap (Al, steel)",
+        "nodeType": "buyer",
+        "buyer_class": "scrap_yard"
+      }
+    },
+    {
+      "id": "disp_aterro",
+      "type": "disposalNode",
+      "position": {
+        "x": 430,
+        "y": 800
+      },
+      "data": {
+        "label": "São Carlos sanitary landfill (SCA/Solvi, with biogas)",
+        "nodeType": "disposal",
+        "disposal_type": "controlled_landfill"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "src_rdo",
+      "target": "cfg_catadores",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e2",
+      "source": "src_rdo",
+      "target": "cfg_coopervida",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e3",
+      "source": "src_rdo",
+      "target": "disp_aterro",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e4",
+      "source": "cfg_catadores",
+      "target": "buy_sucateiros",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e5",
+      "source": "cfg_catadores",
+      "target": "disp_aterro",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e6",
+      "source": "cfg_coopervida",
+      "target": "buy_globalpet",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e7",
+      "source": "cfg_coopervida",
+      "target": "buy_intermediarios",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e8",
+      "source": "cfg_coopervida",
+      "target": "buy_metais",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e9",
+      "source": "cfg_coopervida",
+      "target": "disp_aterro",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 2
+      }
+    }
+  ]
+}
