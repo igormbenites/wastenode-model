@@ -35,8 +35,8 @@ authors:
     given-names: Valdir
     orcid: "https://orcid.org/0000-0001-8699-7224"
     affiliation: "University of São Paulo"
-version: 1.0.0
-date-released: 2026-12-04
+version: 1.1.0
+date-released: 2026-12-15
 license: Apache-2.0
 repository-code: "https://github.com/igormbenites/wastenode-model"
 keywords:
@@ -61,6 +61,6 @@ preferred-citation:
       given-names: Nivaldo Aparecido
     - family-names: Schalch
       given-names: Valdir
-  journal: "Resources, Conservation and Recycling"
+  journal: "Waste Management"
   status: submitted
   year: 2026

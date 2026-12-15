@@ -251,7 +251,7 @@ which GitHub also exports to APA and BibTeX through *Cite this repository*.
 > Benites, I.M., Goulart Coelho, L.M., Rodrigues Costa de Castro, A.M.,
 > Corrêa, N.A., Schalch, V. Modelling coexisting recovery systems in
 > municipal solid waste management: a configuration-based mass-flow
-> framework. Submitted to *Resources, Conservation and Recycling*.
+> framework. Submitted to *Waste Management*.
 
 ## Background
 
