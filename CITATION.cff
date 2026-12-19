@@ -49,7 +49,7 @@ keywords:
   - greenhouse-gas attribution
 preferred-citation:
   type: article
-  title: "Modelling coexisting recovery systems in municipal solid waste management: a configuration-based mass-flow framework"
+  title: "Modelling coexisting formal and informal recovery for municipal solid waste planning: a multi-actor material flow framework"
   authors:
     - family-names: Benites
       given-names: Igor Matheus
@@ -61,6 +61,5 @@ preferred-citation:
       given-names: Nivaldo Aparecido
     - family-names: Schalch
       given-names: Valdir
-  journal: "Waste Management"
   status: submitted
   year: 2026

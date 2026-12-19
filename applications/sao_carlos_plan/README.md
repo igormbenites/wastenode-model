@@ -3,9 +3,9 @@
 This application evaluates the municipal selective-collection plan of
 São Carlos (SP, Brazil), a 20-year plan prepared in 2025 and 2026, ahead of
 its implementation. It is the application presented in the article
-*Modelling coexisting recovery systems in municipal solid waste management: a
-configuration-based mass-flow framework* (Benites et al., submitted to
-*Resources, Conservation and Recycling*), and it shows how the engine is used
+*Modelling coexisting formal and informal recovery for municipal solid waste
+planning: a multi-actor material flow framework* (Benites et al., manuscript
+under review), and it shows how the engine is used
 as a library to build and run a scenario set.
 
 The scenarios are parameterised from the plan's three public documents:
